@@ -1,13 +1,13 @@
 ---
-import '../styles/global.css';
-import { languages, type Lang } from '../i18n/ui';
+import "../styles/global.css";
+import { languages, type Lang } from "../i18n/ui";
 
 interface Props {
   title?: string;
   lang?: Lang;
 }
 
-const { title = 'Mano Village', lang = 'en' } = Astro.props;
+const { title = "Mano Village", lang = "en" } = Astro.props;
 ---
 
 <!doctype html>
@@ -15,20 +15,31 @@ const { title = 'Mano Village', lang = 'en' } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mano Village — earth bungalows built by hand in rural Kalasin, Thailand." />
+    <meta
+      name="description"
+      content="Mano Village — earth bungalows built by hand in rural Kalasin, Thailand."
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
 
     <!-- Google Analytics placeholder - replace G-XXXXXXXXXX with your ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+    ></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-XXXXXXXXXX");
     </script>
   </head>
   <body class="min-h-screen flex flex-col">

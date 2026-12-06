@@ -29,7 +29,7 @@ npm run dev
 3. Find this line near the bottom:
 
 ```js
-const YOUTUBE_API_KEY = 'YOUR_YOUTUBE_API_KEY';
+const YOUTUBE_API_KEY = "YOUR_YOUTUBE_API_KEY";
 ```
 
 4. Replace `YOUR_YOUTUBE_API_KEY` with your real key.

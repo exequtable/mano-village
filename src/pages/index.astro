@@ -1,6 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { defaultLang, useTranslations, type Lang } from '../i18n/ui';
+import Layout from "../layouts/Layout.astro";
+import { defaultLang, useTranslations, type Lang } from "../i18n/ui";
 
 const lang: Lang = defaultLang;
 const t = useTranslations(lang);
@@ -16,15 +16,48 @@ const t = useTranslations(lang);
         </a>
 
         <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral/75">
-          <a href="#story" class="hover:text-primary transition-colors" data-i18n="nav.story">{t('nav.story')}</a>
-          <a href="#build" class="hover:text-primary transition-colors" data-i18n="nav.build">{t('nav.build')}</a>
-          <a href="#place" class="hover:text-primary transition-colors" data-i18n="nav.place">{t('nav.place')}</a>
-          <a href="#stay" class="hover:text-primary transition-colors" data-i18n="nav.stay">{t('nav.stay')}</a>
-          <a href="#follow" class="hover:text-primary transition-colors" data-i18n="nav.follow">{t('nav.follow')}</a>
+          <a
+            href="#story"
+            class="hover:text-primary transition-colors"
+            data-i18n="nav.story"
+          >
+            {t("nav.story")}
+          </a>
+          <a
+            href="#build"
+            class="hover:text-primary transition-colors"
+            data-i18n="nav.build"
+          >
+            {t("nav.build")}
+          </a>
+          <a
+            href="#place"
+            class="hover:text-primary transition-colors"
+            data-i18n="nav.place"
+          >
+            {t("nav.place")}
+          </a>
+          <a
+            href="#stay"
+            class="hover:text-primary transition-colors"
+            data-i18n="nav.stay"
+          >
+            {t("nav.stay")}
+          </a>
+          <a
+            href="#follow"
+            class="hover:text-primary transition-colors"
+            data-i18n="nav.follow"
+          >
+            {t("nav.follow")}
+          </a>
         </nav>
 
         <div class="flex items-center gap-3">
-          <select id="lang-switcher" class="select select-bordered select-sm bg-base-100 border-base-300 focus:border-primary">
+          <select
+            id="lang-switcher"
+            class="select select-bordered select-sm bg-base-100 border-base-300 focus:border-primary"
+          >
             <option value="en">EN</option>
             <option value="th">TH</option>
           </select>
@@ -37,17 +70,30 @@ const t = useTranslations(lang);
       <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-earth-800 via-earth-700 to-earth-900"></div>
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-earth-600/30 via-transparent to-earth-950/60"></div>
-        <div class="absolute inset-0 opacity-[0.07] mix-blend-overlay" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+        <div
+          class="absolute inset-0 opacity-[0.07] mix-blend-overlay"
+          style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"
+        ></div>
 
         <div class="relative z-10 container mx-auto px-5 text-center max-w-3xl pt-16 pb-24">
-          <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-base-100 mb-8 leading-[1.05]" data-i18n="hero.title">
-            {t('hero.title')}
+          <h1
+            class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-base-100 mb-8 leading-[1.05]"
+            data-i18n="hero.title"
+          >
+            {t("hero.title")}
           </h1>
-          <p class="text-lg sm:text-xl text-base-100/80 mb-12 leading-relaxed max-w-xl mx-auto" data-i18n="hero.subtitle">
-            {t('hero.subtitle')}
+          <p
+            class="text-lg sm:text-xl text-base-100/80 mb-12 leading-relaxed max-w-xl mx-auto"
+            data-i18n="hero.subtitle"
+          >
+            {t("hero.subtitle")}
           </p>
-          <a href="#follow" class="btn btn-lg bg-base-100 text-earth-800 hover:bg-base-200 border-0 px-10" data-i18n="hero.cta">
-            {t('hero.cta')}
+          <a
+            href="#follow"
+            class="btn btn-lg bg-base-100 text-earth-800 hover:bg-base-200 border-0 px-10"
+            data-i18n="hero.cta"
+          >
+            {t("hero.cta")}
           </a>
         </div>
 
@@ -57,11 +103,16 @@ const t = useTranslations(lang);
       <!-- Story -->
       <section id="story" class="py-28 px-5">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="story.title">{t('story.title')}</h2>
+          <h2
+            class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
+            data-i18n="story.title"
+          >
+            {t("story.title")}
+          </h2>
           <div class="space-y-7 text-[1.1rem] leading-relaxed text-neutral/85">
-            <p data-i18n="story.p1">{t('story.p1')}</p>
-            <p data-i18n="story.p2">{t('story.p2')}</p>
-            <p data-i18n="story.p3">{t('story.p3')}</p>
+            <p data-i18n="story.p1">{t("story.p1")}</p>
+            <p data-i18n="story.p2">{t("story.p2")}</p>
+            <p data-i18n="story.p3">{t("story.p3")}</p>
           </div>
         </div>
       </section>
@@ -83,11 +134,16 @@ const t = useTranslations(lang);
       <!-- How it's built -->
       <section id="build" class="py-28 px-5 bg-base-200">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="build.title">{t('build.title')}</h2>
+          <h2
+            class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
+            data-i18n="build.title"
+          >
+            {t("build.title")}
+          </h2>
           <div class="space-y-7 text-[1.1rem] leading-relaxed text-neutral/85">
-            <p data-i18n="build.p1">{t('build.p1')}</p>
-            <p data-i18n="build.p2">{t('build.p2')}</p>
-            <p data-i18n="build.p3">{t('build.p3')}</p>
+            <p data-i18n="build.p1">{t("build.p1")}</p>
+            <p data-i18n="build.p2">{t("build.p2")}</p>
+            <p data-i18n="build.p3">{t("build.p3")}</p>
           </div>
         </div>
       </section>
@@ -112,8 +168,18 @@ const t = useTranslations(lang);
       <!-- The Place -->
       <section id="place" class="py-28 px-5">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="place.title">{t('place.title')}</h2>
-          <p class="text-[1.1rem] leading-relaxed text-neutral/85" data-i18n="place.p1">{t('place.p1')}</p>
+          <h2
+            class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
+            data-i18n="place.title"
+          >
+            {t("place.title")}
+          </h2>
+          <p
+            class="text-[1.1rem] leading-relaxed text-neutral/85"
+            data-i18n="place.p1"
+          >
+            {t("place.p1")}
+          </p>
         </div>
       </section>
 
@@ -129,10 +195,15 @@ const t = useTranslations(lang);
       <!-- Stay -->
       <section id="stay" class="py-28 px-5 bg-base-200">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="stay.title">{t('stay.title')}</h2>
+          <h2
+            class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
+            data-i18n="stay.title"
+          >
+            {t("stay.title")}
+          </h2>
           <div class="space-y-7 text-[1.1rem] leading-relaxed text-neutral/85">
-            <p data-i18n="stay.p1">{t('stay.p1')}</p>
-            <p data-i18n="stay.p2">{t('stay.p2')}</p>
+            <p data-i18n="stay.p1">{t("stay.p1")}</p>
+            <p data-i18n="stay.p2">{t("stay.p2")}</p>
           </div>
         </div>
       </section>
@@ -140,7 +211,12 @@ const t = useTranslations(lang);
       <!-- Follow -->
       <section id="follow" class="py-28 px-5">
         <div class="container mx-auto max-w-2xl text-center">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 text-neutral" data-i18n="follow.title">{t('follow.title')}</h2>
+          <h2
+            class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 text-neutral"
+            data-i18n="follow.title"
+          >
+            {t("follow.title")}
+          </h2>
           <p class="text-neutral/65 mb-10">Watch the build as it happens.</p>
 
           <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -150,10 +226,15 @@ const t = useTranslations(lang);
               rel="noopener noreferrer"
               class="btn btn-primary btn-lg gap-2.5"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
               </svg>
-              <span data-i18n="follow.youtube">{t('follow.youtube')}</span>
+              <span data-i18n="follow.youtube">{t("follow.youtube")}</span>
             </a>
 
             <a
@@ -162,11 +243,16 @@ const t = useTranslations(lang);
               rel="noopener noreferrer"
               class="btn btn-outline btn-lg border-base-300 hover:border-primary hover:bg-primary hover:text-primary-content"
               data-i18n="follow.featured"
-            >{t('follow.featured')}</a>
+            >
+              {t("follow.featured")}
+            </a>
           </div>
 
           <p class="mt-6 text-sm text-neutral/50">
-            <span id="yt-subs">—</span> <span data-i18n="follow.subscribers">{t('follow.subscribers')}</span>
+            <span id="yt-subs">—</span>{" "}
+            <span data-i18n="follow.subscribers">
+              {t("follow.subscribers")}
+            </span>
           </p>
         </div>
       </section>
@@ -174,19 +260,35 @@ const t = useTranslations(lang);
       <!-- Subscribe -->
       <section id="subscribe" class="py-28 px-5 bg-earth-900 text-base-100">
         <div class="container mx-auto max-w-md text-center">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-5" data-i18n="subscribe.title">{t('subscribe.title')}</h2>
-          <p class="mb-10 text-base-100/65 leading-relaxed" data-i18n="subscribe.desc">{t('subscribe.desc')}</p>
+          <h2
+            class="text-3xl md:text-4xl font-semibold tracking-tight mb-5"
+            data-i18n="subscribe.title"
+          >
+            {t("subscribe.title")}
+          </h2>
+          <p
+            class="mb-10 text-base-100/65 leading-relaxed"
+            data-i18n="subscribe.desc"
+          >
+            {t("subscribe.desc")}
+          </p>
 
           <form id="subscribe-form" class="flex flex-col sm:flex-row gap-3">
             <input
               type="email"
               name="email"
               required
-              placeholder={t('subscribe.placeholder')}
+              placeholder={t("subscribe.placeholder")}
               class="input input-bordered w-full bg-base-100 text-neutral border-0 focus:outline-none focus:ring-2 focus:ring-primary"
               data-i18n-placeholder="subscribe.placeholder"
             />
-            <button type="submit" class="btn btn-primary" data-i18n="subscribe.button">{t('subscribe.button')}</button>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              data-i18n="subscribe.button"
+            >
+              {t("subscribe.button")}
+            </button>
           </form>
           <p id="form-message" class="mt-5 text-sm hidden"></p>
         </div>
@@ -195,71 +297,80 @@ const t = useTranslations(lang);
 
     <footer class="py-12 px-5 border-t border-base-300 bg-base-100">
       <div class="container mx-auto text-center text-sm text-neutral/55 space-y-2">
-        <p data-i18n="footer.built">{t('footer.built')}</p>
-        <p data-i18n="footer.website">{t('footer.website')}</p>
+        <p data-i18n="footer.built">{t("footer.built")}</p>
+        <p data-i18n="footer.website">{t("footer.website")}</p>
       </div>
     </footer>
   </div>
 
   <script>
-    import { ui, type Lang } from '../i18n/ui';
+    import { ui, type Lang } from "../i18n/ui";
 
     const translations = ui;
 
-    // ========== CONFIG ========== 
+    // ========== CONFIG ==========
     // Paste your YouTube Data API key here
-    const YOUTUBE_API_KEY = 'YOUR_YOUTUBE_API_KEY';
+    const YOUTUBE_API_KEY = "AIzaSyD21hIKF9V0-HJEknzqox6j5h8W_WHr_OA";
     // Channel handle (without @)
-    const YOUTUBE_HANDLE = 'Olcsóház_földből';
+    const YOUTUBE_HANDLE = "Olcsóház_földből";
     // ============================
 
     function getBrowserLang(): Lang {
       const browser = navigator.language.slice(0, 2).toLowerCase();
-      return browser === 'th' ? 'th' : 'en';
+      return browser === "th" ? "th" : "en";
     }
 
     function getStoredLang(): Lang | null {
-      const stored = localStorage.getItem('lang');
-      return stored === 'en' || stored === 'th' ? stored : null;
+      const stored = localStorage.getItem("lang");
+      return stored === "en" || stored === "th" ? stored : null;
     }
 
     function setLang(lang: Lang) {
-      localStorage.setItem('lang', lang);
+      localStorage.setItem("lang", lang);
       document.documentElement.lang = lang;
 
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (key && translations[lang][key as keyof typeof translations['en']]) {
-          el.textContent = translations[lang][key as keyof typeof translations['en']];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (
+          key &&
+          translations[lang][key as keyof (typeof translations)["en"]]
+        ) {
+          el.textContent =
+            translations[lang][key as keyof (typeof translations)["en"]];
         }
       });
 
-      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (key && translations[lang][key as keyof typeof translations['en']] && el instanceof HTMLInputElement) {
-          el.placeholder = translations[lang][key as keyof typeof translations['en']];
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (
+          key &&
+          translations[lang][key as keyof (typeof translations)["en"]] &&
+          el instanceof HTMLInputElement
+        ) {
+          el.placeholder =
+            translations[lang][key as keyof (typeof translations)["en"]];
         }
       });
 
-      const select = document.getElementById('lang-switcher') as HTMLSelectElement;
+      const select = document.getElementById(
+        "lang-switcher"
+      ) as HTMLSelectElement;
       if (select) select.value = lang;
     }
 
     const initialLang = getStoredLang() || getBrowserLang();
     setLang(initialLang);
 
-    document.getElementById('lang-switcher')?.addEventListener('change', (e) => {
-      const lang = (e.target as HTMLSelectElement).value as Lang;
-      setLang(lang);
-    });
+    document
+      .getElementById("lang-switcher")
+      ?.addEventListener("change", (e) => {
+        const lang = (e.target as HTMLSelectElement).value as Lang;
+        setLang(lang);
+      });
 
     // Fetch live subscriber count
     async function fetchSubscriberCount() {
-      const subsEl = document.getElementById('yt-subs');
-      if (!subsEl || YOUTUBE_API_KEY === 'YOUR_YOUTUBE_API_KEY') {
-        if (subsEl) subsEl.textContent = '—';
-        return;
-      }
+      const subsEl = document.getElementById("yt-subs");
 
       try {
         const res = await fetch(
@@ -272,51 +383,59 @@ const t = useTranslations(lang);
           // Format nicely (e.g. 1234 → 1.2K)
           subsEl.textContent = formatCount(count);
         } else {
-          subsEl.textContent = '—';
+          subsEl.textContent = "—";
         }
       } catch (err) {
-        console.error('Failed to fetch subscriber count', err);
-        subsEl.textContent = '—';
+        console.error("Failed to fetch subscriber count", err);
+        subsEl.textContent = "—";
       }
     }
 
     function formatCount(num: number): string {
-      if (num >= 1_000_000) return (num / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
-      if (num >= 1_000) return (num / 1_000).toFixed(1).replace(/\.0$/, '') + 'K';
+      if (num >= 1_000_000)
+        return (num / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (num >= 1_000)
+        return (num / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
       return num.toString();
     }
 
     fetchSubscriberCount();
 
     // Subscription form
-    const form = document.getElementById('subscribe-form') as HTMLFormElement;
-    const messageEl = document.getElementById('form-message');
+    const form = document.getElementById("subscribe-form") as HTMLFormElement;
+    const messageEl = document.getElementById("form-message");
 
-    form?.addEventListener('submit', async (e) => {
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const formData = new FormData(form);
-      formData.append('access_key', 'YOUR_ACCESS_KEY');
-      formData.append('subject', 'Mano Village - New subscriber');
+      formData.append("access_key", "3bbe9813-ba45-4b87-9440-cc30d0f4b959");
+      formData.append("subject", "Manófalú - Új érdeklődő");
 
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
           body: formData,
         });
         const data = await res.json();
 
         if (data.success) {
-          messageEl!.textContent = translations[document.documentElement.lang as Lang]['subscribe.success'];
-          messageEl!.classList.remove('hidden', 'text-error');
-          messageEl!.classList.add('text-success');
+          messageEl!.textContent =
+            translations[document.documentElement.lang as Lang][
+              "subscribe.success"
+            ];
+          messageEl!.classList.remove("hidden", "text-error");
+          messageEl!.classList.add("text-success");
           form.reset();
         } else {
           throw new Error(data.message);
         }
       } catch (err) {
-        messageEl!.textContent = translations[document.documentElement.lang as Lang]['subscribe.error'];
-        messageEl!.classList.remove('hidden', 'text-success');
-        messageEl!.classList.add('text-error');
+        messageEl!.textContent =
+          translations[document.documentElement.lang as Lang][
+            "subscribe.error"
+          ];
+        messageEl!.classList.remove("hidden", "text-success");
+        messageEl!.classList.add("text-error");
       }
     });
   </script>
