@@ -1,0 +1,74 @@
+name: Update YouTube subscriber count
+
+on:
+  schedule:
+    # Runs once a day at 06:00 UTC
+    - cron: '0 6 * * *'
+  workflow_dispatch: # allows manual runs from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-subs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch subscriber count
+        id: fetch
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "YOUTUBE_API_KEY secret is not set"
+            exit 1
+          fi
+
+          HANDLE="Olcsóház_földből"
+          RESPONSE=$(curl -s "https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${HANDLE}&key=${YOUTUBE_API_KEY}")
+
+          COUNT=$(echo "$RESPONSE" | jq -r '.items[0].statistics.subscriberCount // empty')
+
+          if [ -z "$COUNT" ] || [ "$COUNT" = "null" ]; then
+            echo "Failed to get subscriber count"
+            echo "$RESPONSE"
+            exit 1
+          fi
+
+          # Format for display (e.g. 1234 → 1.2K)
+          if [ "$COUNT" -ge 1000000 ]; then
+            FORMATTED=$(echo "scale=1; $COUNT / 1000000" | bc | sed 's/\.0$//')M
+          elif [ "$COUNT" -ge 1000 ]; then
+            FORMATTED=$(echo "scale=1; $COUNT / 1000" | bc | sed 's/\.0$//')K
+          else
+            FORMATTED=$COUNT
+          fi
+
+          UPDATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          mkdir -p public
+          cat > public/youtube-stats.json << EOF
+          {
+            "subscriberCount": $COUNT,
+            "formatted": "$FORMATTED",
+            "updatedAt": "$UPDATED_AT"
+          }
+          EOF
+
+          echo "Updated to $FORMATTED ($COUNT) subscribers"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet public/youtube-stats.json; then
+            echo "No change in subscriber count"
+            exit 0
+          fi
+
+          git add public/youtube-stats.json
+          git commit -m "chore: update YouTube subscriber count"
+          git push

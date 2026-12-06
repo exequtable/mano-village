@@ -308,13 +308,6 @@ const t = useTranslations(lang);
 
     const translations = ui;
 
-    // ========== CONFIG ==========
-    // Paste your YouTube Data API key here
-    const YOUTUBE_API_KEY = "AIzaSyD21hIKF9V0-HJEknzqox6j5h8W_WHr_OA";
-    // Channel handle (without @)
-    const YOUTUBE_HANDLE = "Olcsóház_földből";
-    // ============================
-
     function getBrowserLang(): Lang {
       const browser = navigator.language.slice(0, 2).toLowerCase();
       return browser === "th" ? "th" : "en";
@@ -368,39 +361,23 @@ const t = useTranslations(lang);
         setLang(lang);
       });
 
-    // Fetch live subscriber count
-    async function fetchSubscriberCount() {
+    // Load subscriber count from static JSON (updated daily by GitHub Action)
+    async function loadSubscriberCount() {
       const subsEl = document.getElementById("yt-subs");
       if (!subsEl) return;
 
       try {
-        const res = await fetch(
-          `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(YOUTUBE_HANDLE)}&key=${YOUTUBE_API_KEY}`
-        );
+        const res = await fetch("/youtube-stats.json");
+        if (!res.ok) throw new Error("Failed to load stats");
         const data = await res.json();
-
-        if (data.items && data.items[0]?.statistics?.subscriberCount) {
-          const count = parseInt(data.items[0].statistics.subscriberCount, 10);
-          // Format nicely (e.g. 1234 → 1.2K)
-          subsEl.textContent = formatCount(count);
-        } else {
-          subsEl.textContent = "—";
-        }
+        subsEl.textContent = data.formatted || "—";
       } catch (err) {
-        console.error("Failed to fetch subscriber count", err);
+        console.error("Failed to load subscriber count", err);
         subsEl.textContent = "—";
       }
     }
 
-    function formatCount(num: number): string {
-      if (num >= 1_000_000)
-        return (num / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
-      if (num >= 1_000)
-        return (num / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
-      return num.toString();
-    }
-
-    fetchSubscriberCount();
+    loadSubscriberCount();
 
     // Subscription form
     const form = document.getElementById("subscribe-form") as HTMLFormElement;
@@ -409,8 +386,8 @@ const t = useTranslations(lang);
     form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const formData = new FormData(form);
-      formData.append("access_key", "3bbe9813-ba45-4b87-9440-cc30d0f4b959");
-      formData.append("subject", "Manófalú - Új érdeklődő");
+      formData.append("access_key", "YOUR_WEB3FORMS_ACCESS_KEY");
+      formData.append("subject", "Mano Village - New subscriber");
 
       try {
         const res = await fetch("https://api.web3forms.com/submit", {

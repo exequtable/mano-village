@@ -9,7 +9,7 @@ Built with **Astro**, **Tailwind CSS** and **DaisyUI**.
 - English + Thai (i18n via localStorage + browser language detection)
 - Single page (no duplicate routes)
 - Subscription form (Web3Forms)
-- Live YouTube subscriber count
+- YouTube subscriber count (updated daily via GitHub Action)
 - Google Analytics ready
 - Earthy custom theme
 
@@ -22,22 +22,24 @@ npm run dev
 
 ## Setup needed
 
-### 1. YouTube subscriber count
+### 1. YouTube subscriber count (GitHub Action)
 
-1. Create a free YouTube Data API key (see instructions below)
-2. Open `src/pages/index.astro`
-3. Find this line near the bottom:
+The site reads the count from `public/youtube-stats.json`.  
+A GitHub Action updates that file once a day.
 
-```js
-const YOUTUBE_API_KEY = "YOUR_YOUTUBE_API_KEY";
-```
+1. Create a free YouTube Data API key (see below)
+2. In the GitHub repo go to **Settings → Secrets and variables → Actions**
+3. Click **New repository secret**
+4. Name: `YOUTUBE_API_KEY`
+5. Value: paste your API key
+6. Save
 
-4. Replace `YOUR_YOUTUBE_API_KEY` with your real key.
+You can also run the workflow manually from the **Actions** tab → **Update YouTube subscriber count** → **Run workflow**.
 
 ### 2. Web3Forms (email subscription)
 
 1. Go to [web3forms.com](https://web3forms.com) and create a free access key
-2. In the same file, replace `YOUR_ACCESS_KEY` with your Web3Forms key
+2. In `src/pages/index.astro` replace `YOUR_WEB3FORMS_ACCESS_KEY` with your key
 
 ### 3. Google Analytics
 
@@ -53,7 +55,7 @@ Replace `G-XXXXXXXXXX` in `src/layouts/Layout.astro` with your Measurement ID.
 4. Go to **APIs & Services → Credentials**
 5. Click **Create Credentials → API key**
 6. (Recommended) Restrict the key to **YouTube Data API v3** only
-7. Copy the key and paste it into the project as shown above
+7. Copy the key and add it as the `YOUTUBE_API_KEY` repository secret
 
 ---
 
@@ -62,4 +64,6 @@ Replace `G-XXXXXXXXXX` in `src/layouts/Layout.astro` with your Measurement ID.
 - `src/pages/index.astro` – main landing page
 - `src/i18n/ui.ts` – all translations
 - `src/layouts/Layout.astro` – base layout + GA
+- `public/youtube-stats.json` – subscriber count (updated by Action)
+- `.github/workflows/update-youtube-subs.yml` – daily update job
 - `tailwind.config.mjs` – custom earth theme + DaisyUI
