@@ -21,27 +21,46 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
+          set -e
+
           if [ -z "$YOUTUBE_API_KEY" ]; then
             echo "YOUTUBE_API_KEY secret is not set"
             exit 1
           fi
 
-          HANDLE="Olcsóház_földből"
-          RESPONSE=$(curl -s "https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${HANDLE}&key=${YOUTUBE_API_KEY}")
+          # Channel ID for @Olcsóház_földből (more reliable than forHandle with special chars)
+          CHANNEL_ID="UCLF9-bwUTk5t1DvAsch3OlA"
+
+          RESPONSE=$(curl -sS "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}")
+
+          echo "API response:"
+          echo "$RESPONSE"
+
+          # Ensure response is valid JSON
+          if ! echo "$RESPONSE" | jq empty 2>/dev/null; then
+            echo "Response is not valid JSON"
+            exit 1
+          fi
+
+          # Check for API error
+          ERROR=$(echo "$RESPONSE" | jq -r '.error.message // empty')
+          if [ -n "$ERROR" ]; then
+            echo "YouTube API error: $ERROR"
+            exit 1
+          fi
 
           COUNT=$(echo "$RESPONSE" | jq -r '.items[0].statistics.subscriberCount // empty')
 
           if [ -z "$COUNT" ] || [ "$COUNT" = "null" ]; then
-            echo "Failed to get subscriber count"
-            echo "$RESPONSE"
+            echo "Failed to get subscriber count from response"
             exit 1
           fi
 
           # Format for display (e.g. 1234 → 1.2K)
           if [ "$COUNT" -ge 1000000 ]; then
-            FORMATTED=$(echo "scale=1; $COUNT / 1000000" | bc | sed 's/\.0$//')M
+            FORMATTED=$(awk "BEGIN { printf \"%.1f\", $COUNT/1000000 }" | sed 's/\.0$//')M
           elif [ "$COUNT" -ge 1000 ]; then
-            FORMATTED=$(echo "scale=1; $COUNT / 1000" | bc | sed 's/\.0$//')K
+            FORMATTED=$(awk "BEGIN { printf \"%.1f\", $COUNT/1000 }" | sed 's/\.0$//')K
           else
             FORMATTED=$COUNT
           fi
