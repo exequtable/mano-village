@@ -9,13 +9,13 @@ const t = useTranslations(lang);
 <Layout title="Mano Village" lang={lang}>
   <div id="app" class="flex flex-col min-h-screen">
     <!-- Header -->
-    <header class="navbar bg-base-100/80 backdrop-blur-md sticky top-0 z-50 border-b border-base-300/60">
-      <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center h-16">
-        <a href="/" class="text-xl font-semibold tracking-tight text-primary">
+    <header class="navbar bg-base-100/85 backdrop-blur-md sticky top-0 z-50 border-b border-base-300/50">
+      <div class="container mx-auto px-5 lg:px-10 flex justify-between items-center h-16">
+        <a href="/" class="text-lg font-semibold tracking-tight text-primary">
           Mano Village
         </a>
 
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral/80">
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral/75">
           <a href="#story" class="hover:text-primary transition-colors" data-i18n="nav.story">{t('nav.story')}</a>
           <a href="#build" class="hover:text-primary transition-colors" data-i18n="nav.build">{t('nav.build')}</a>
           <a href="#place" class="hover:text-primary transition-colors" data-i18n="nav.place">{t('nav.place')}</a>
@@ -28,41 +28,41 @@ const t = useTranslations(lang);
             <option value="en">EN</option>
             <option value="th">TH</option>
           </select>
-          <a href="#subscribe" class="btn btn-primary btn-sm hidden sm:inline-flex" data-i18n="nav.subscribe">{t('nav.subscribe')}</a>
         </div>
       </div>
     </header>
 
     <main class="flex-1">
       <!-- Hero -->
-      <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden texture">
-        <!-- Soft gradient overlay -->
-        <div class="absolute inset-0 bg-gradient-to-b from-base-200/80 via-base-100/40 to-base-100"></div>
+      <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+        <!-- Dramatic background treatment -->
+        <div class="absolute inset-0 bg-gradient-to-br from-earth-800 via-earth-700 to-earth-900"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-earth-600/30 via-transparent to-earth-950/60"></div>
 
-        <div class="relative z-10 container mx-auto px-4 text-center max-w-3xl pt-12 pb-20">
-          <p class="text-sm uppercase tracking-[0.2em] text-primary/80 mb-6 font-medium">Kalasin, Thailand</p>
-          <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-neutral mb-8 leading-[1.1]" data-i18n="hero.title">
+        <!-- Subtle texture -->
+        <div class="absolute inset-0 opacity-[0.07] mix-blend-overlay" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div class="relative z-10 container mx-auto px-5 text-center max-w-3xl pt-16 pb-24">
+          <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-base-100 mb-8 leading-[1.05]" data-i18n="hero.title">
             {t('hero.title')}
           </h1>
-          <p class="text-lg sm:text-xl text-neutral/75 mb-10 leading-relaxed max-w-2xl mx-auto" data-i18n="hero.subtitle">
+          <p class="text-lg sm:text-xl text-base-100/80 mb-12 leading-relaxed max-w-xl mx-auto" data-i18n="hero.subtitle">
             {t('hero.subtitle')}
           </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="#follow" class="btn btn-primary btn-lg px-8" data-i18n="hero.cta">{t('hero.cta')}</a>
-            <a href="#subscribe" class="btn btn-outline btn-lg border-primary/40 text-primary hover:bg-primary hover:text-primary-content hover:border-primary" data-i18n="nav.subscribe">{t('nav.subscribe')}</a>
-          </div>
+          <a href="#follow" class="btn btn-lg bg-base-100 text-earth-800 hover:bg-base-200 border-0 px-10" data-i18n="hero.cta">
+            {t('hero.cta')}
+          </a>
         </div>
 
-        <!-- Bottom fade -->
-        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-base-100 to-transparent"></div>
+        <!-- Bottom curve fade into next section -->
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-base-100 to-transparent"></div>
       </section>
 
       <!-- Story -->
-      <section id="story" class="py-24 px-4">
+      <section id="story" class="py-28 px-5">
         <div class="container mx-auto max-w-2xl">
-          <div class="section-divider"></div>
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="story.title">{t('story.title')}</h2>
-          <div class="space-y-6 text-lg leading-relaxed text-neutral/85">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="story.title">{t('story.title')}</h2>
+          <div class="space-y-7 text-[1.1rem] leading-relaxed text-neutral/85">
             <p data-i18n="story.p1">{t('story.p1')}</p>
             <p data-i18n="story.p2">{t('story.p2')}</p>
             <p data-i18n="story.p3">{t('story.p3')}</p>
@@ -70,33 +70,70 @@ const t = useTranslations(lang);
         </div>
       </section>
 
+      <!-- Image placeholders - location -->
+      <section class="px-5 pb-8">
+        <div class="container mx-auto max-w-5xl">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="aspect-[4/3] bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
+              Photo of the land
+            </div>
+            <div class="aspect-[4/3] bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
+              Photo of the build
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- How it's built -->
-      <section id="build" class="py-24 px-4 bg-base-200 texture">
+      <section id="build" class="py-28 px-5 bg-base-200">
         <div class="container mx-auto max-w-2xl">
-          <div class="section-divider"></div>
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="build.title">{t('build.title')}</h2>
-          <div class="space-y-6 text-lg leading-relaxed text-neutral/85">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="build.title">{t('build.title')}</h2>
+          <div class="space-y-7 text-[1.1rem] leading-relaxed text-neutral/85">
             <p data-i18n="build.p1">{t('build.p1')}</p>
             <p data-i18n="build.p2">{t('build.p2')}</p>
           </div>
         </div>
       </section>
 
+      <!-- Image placeholders - construction -->
+      <section class="px-5 py-8 bg-base-200">
+        <div class="container mx-auto max-w-5xl">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="aspect-square bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
+              Earthbags
+            </div>
+            <div class="aspect-square bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
+              Walls rising
+            </div>
+            <div class="aspect-square bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
+              Interior
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- The Place -->
-      <section id="place" class="py-24 px-4">
+      <section id="place" class="py-28 px-5">
         <div class="container mx-auto max-w-2xl">
-          <div class="section-divider"></div>
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="place.title">{t('place.title')}</h2>
-          <p class="text-lg leading-relaxed text-neutral/85" data-i18n="place.p1">{t('place.p1')}</p>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="place.title">{t('place.title')}</h2>
+          <p class="text-[1.1rem] leading-relaxed text-neutral/85" data-i18n="place.p1">{t('place.p1')}</p>
+        </div>
+      </section>
+
+      <!-- Image placeholder - landscape -->
+      <section class="px-5 pb-8">
+        <div class="container mx-auto max-w-5xl">
+          <div class="aspect-[21/9] bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
+            Landscape of Kalasin
+          </div>
         </div>
       </section>
 
       <!-- Stay -->
-      <section id="stay" class="py-24 px-4 bg-base-200 texture">
+      <section id="stay" class="py-28 px-5 bg-base-200">
         <div class="container mx-auto max-w-2xl">
-          <div class="section-divider"></div>
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="stay.title">{t('stay.title')}</h2>
-          <div class="space-y-6 text-lg leading-relaxed text-neutral/85">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral" data-i18n="stay.title">{t('stay.title')}</h2>
+          <div class="space-y-7 text-[1.1rem] leading-relaxed text-neutral/85">
             <p data-i18n="stay.p1">{t('stay.p1')}</p>
             <p data-i18n="stay.p2">{t('stay.p2')}</p>
           </div>
@@ -104,22 +141,24 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Follow -->
-      <section id="follow" class="py-24 px-4">
+      <section id="follow" class="py-28 px-5">
         <div class="container mx-auto max-w-2xl text-center">
-          <div class="section-divider"></div>
           <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 text-neutral" data-i18n="follow.title">{t('follow.title')}</h2>
-          <p class="text-neutral/70 mb-10 max-w-md mx-auto">Watch the build as it happens.</p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <p class="text-neutral/65 mb-10">Watch the build as it happens.</p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
               href="https://www.youtube.com/@Olcs%C3%B3h%C3%A1z_f%C3%B6ldb%C5%91l"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary btn-lg gap-2"
-              data-i18n="follow.youtube"
+              class="btn btn-primary btn-lg gap-2.5"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              {t('follow.youtube')}
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span data-i18n="follow.youtube">{t('follow.youtube')}</span>
             </a>
+
             <a
               href="https://www.youtube.com/watch?v=3Ivy6deGPN8"
               target="_blank"
@@ -128,14 +167,18 @@ const t = useTranslations(lang);
               data-i18n="follow.featured"
             >{t('follow.featured')}</a>
           </div>
+
+          <p class="mt-6 text-sm text-neutral/50">
+            <span id="yt-subs">1.1K</span> <span data-i18n="follow.subscribers">{t('follow.subscribers')}</span>
+          </p>
         </div>
       </section>
 
       <!-- Subscribe -->
-      <section id="subscribe" class="py-24 px-4 bg-neutral text-neutral-content">
+      <section id="subscribe" class="py-28 px-5 bg-earth-900 text-base-100">
         <div class="container mx-auto max-w-md text-center">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4" data-i18n="subscribe.title">{t('subscribe.title')}</h2>
-          <p class="mb-10 text-neutral-content/70 leading-relaxed" data-i18n="subscribe.desc">{t('subscribe.desc')}</p>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-5" data-i18n="subscribe.title">{t('subscribe.title')}</h2>
+          <p class="mb-10 text-base-100/65 leading-relaxed" data-i18n="subscribe.desc">{t('subscribe.desc')}</p>
 
           <form id="subscribe-form" class="flex flex-col sm:flex-row gap-3">
             <input
@@ -153,9 +196,10 @@ const t = useTranslations(lang);
       </section>
     </main>
 
-    <footer class="py-10 px-4 border-t border-base-300 bg-base-100">
-      <div class="container mx-auto text-center text-sm text-neutral/60">
+    <footer class="py-12 px-5 border-t border-base-300 bg-base-100">
+      <div class="container mx-auto text-center text-sm text-neutral/55 space-y-2">
         <p data-i18n="footer.built">{t('footer.built')}</p>
+        <p data-i18n="footer.website">{t('footer.website')}</p>
       </div>
     </footer>
   </div>
