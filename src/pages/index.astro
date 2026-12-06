@@ -166,7 +166,7 @@ const t = useTranslations(lang);
           </div>
 
           <p class="mt-6 text-sm text-neutral/50">
-            <span id="yt-subs">1.1K</span> <span data-i18n="follow.subscribers">{t('follow.subscribers')}</span>
+            <span id="yt-subs">—</span> <span data-i18n="follow.subscribers">{t('follow.subscribers')}</span>
           </p>
         </div>
       </section>
@@ -205,6 +205,13 @@ const t = useTranslations(lang);
     import { ui, type Lang } from '../i18n/ui';
 
     const translations = ui;
+
+    // ========== CONFIG ========== 
+    // Paste your YouTube Data API key here
+    const YOUTUBE_API_KEY = 'YOUR_YOUTUBE_API_KEY';
+    // Channel handle (without @)
+    const YOUTUBE_HANDLE = 'Olcsóház_földből';
+    // ============================
 
     function getBrowserLang(): Lang {
       const browser = navigator.language.slice(0, 2).toLowerCase();
@@ -246,6 +253,42 @@ const t = useTranslations(lang);
       setLang(lang);
     });
 
+    // Fetch live subscriber count
+    async function fetchSubscriberCount() {
+      const subsEl = document.getElementById('yt-subs');
+      if (!subsEl || YOUTUBE_API_KEY === 'YOUR_YOUTUBE_API_KEY') {
+        if (subsEl) subsEl.textContent = '—';
+        return;
+      }
+
+      try {
+        const res = await fetch(
+          `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(YOUTUBE_HANDLE)}&key=${YOUTUBE_API_KEY}`
+        );
+        const data = await res.json();
+
+        if (data.items && data.items[0]?.statistics?.subscriberCount) {
+          const count = parseInt(data.items[0].statistics.subscriberCount, 10);
+          // Format nicely (e.g. 1234 → 1.2K)
+          subsEl.textContent = formatCount(count);
+        } else {
+          subsEl.textContent = '—';
+        }
+      } catch (err) {
+        console.error('Failed to fetch subscriber count', err);
+        subsEl.textContent = '—';
+      }
+    }
+
+    function formatCount(num: number): string {
+      if (num >= 1_000_000) return (num / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (num >= 1_000) return (num / 1_000).toFixed(1).replace(/\.0$/, '') + 'K';
+      return num.toString();
+    }
+
+    fetchSubscriberCount();
+
+    // Subscription form
     const form = document.getElementById('subscribe-form') as HTMLFormElement;
     const messageEl = document.getElementById('form-message');
 
