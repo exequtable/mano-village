@@ -1,55 +1,68 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { languages, defaultLang, useTranslations, type Lang } from '../i18n/ui';
+import { defaultLang, useTranslations, type Lang } from '../i18n/ui';
 
-// Server-side default (client will override with localStorage / browser lang)
 const lang: Lang = defaultLang;
 const t = useTranslations(lang);
 ---
 
 <Layout title="Mano Village" lang={lang}>
-  <!-- Language switcher + nav will be client-side hydrated -->
   <div id="app" class="flex flex-col min-h-screen">
     <!-- Header -->
-    <header class="navbar bg-base-100/90 backdrop-blur sticky top-0 z-50 border-b border-base-300">
-      <div class="container mx-auto px-4 flex justify-between items-center">
-        <a href="/" class="text-xl font-semibold tracking-tight text-primary">Mano Village</a>
+    <header class="navbar bg-base-100/80 backdrop-blur-md sticky top-0 z-50 border-b border-base-300/60">
+      <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center h-16">
+        <a href="/" class="text-xl font-semibold tracking-tight text-primary">
+          Mano Village
+        </a>
 
-        <nav class="hidden md:flex gap-6 text-sm">
-          <a href="#story" class="hover:text-primary transition" data-i18n="nav.story">{t('nav.story')}</a>
-          <a href="#build" class="hover:text-primary transition" data-i18n="nav.build">{t('nav.build')}</a>
-          <a href="#place" class="hover:text-primary transition" data-i18n="nav.place">{t('nav.place')}</a>
-          <a href="#stay" class="hover:text-primary transition" data-i18n="nav.stay">{t('nav.stay')}</a>
-          <a href="#follow" class="hover:text-primary transition" data-i18n="nav.follow">{t('nav.follow')}</a>
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral/80">
+          <a href="#story" class="hover:text-primary transition-colors" data-i18n="nav.story">{t('nav.story')}</a>
+          <a href="#build" class="hover:text-primary transition-colors" data-i18n="nav.build">{t('nav.build')}</a>
+          <a href="#place" class="hover:text-primary transition-colors" data-i18n="nav.place">{t('nav.place')}</a>
+          <a href="#stay" class="hover:text-primary transition-colors" data-i18n="nav.stay">{t('nav.stay')}</a>
+          <a href="#follow" class="hover:text-primary transition-colors" data-i18n="nav.follow">{t('nav.follow')}</a>
         </nav>
 
         <div class="flex items-center gap-3">
-          <select id="lang-switcher" class="select select-bordered select-sm w-auto">
-            <option value="en">English</option>
-            <option value="th">ไทย</option>
+          <select id="lang-switcher" class="select select-bordered select-sm bg-base-100 border-base-300 focus:border-primary">
+            <option value="en">EN</option>
+            <option value="th">TH</option>
           </select>
-          <a href="#subscribe" class="btn btn-primary btn-sm" data-i18n="nav.subscribe">{t('nav.subscribe')}</a>
+          <a href="#subscribe" class="btn btn-primary btn-sm hidden sm:inline-flex" data-i18n="nav.subscribe">{t('nav.subscribe')}</a>
         </div>
       </div>
     </header>
 
     <main class="flex-1">
       <!-- Hero -->
-      <section class="hero min-h-[70vh] bg-base-200">
-        <div class="hero-content text-center max-w-3xl px-4">
-          <div>
-            <h1 class="text-5xl md:text-6xl font-bold text-primary mb-6" data-i18n="hero.title">{t('hero.title')}</h1>
-            <p class="text-lg md:text-xl text-neutral/80 mb-8 leading-relaxed" data-i18n="hero.subtitle">{t('hero.subtitle')}</p>
-            <a href="#follow" class="btn btn-primary btn-lg" data-i18n="hero.cta">{t('hero.cta')}</a>
+      <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden texture">
+        <!-- Soft gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-base-200/80 via-base-100/40 to-base-100"></div>
+
+        <div class="relative z-10 container mx-auto px-4 text-center max-w-3xl pt-12 pb-20">
+          <p class="text-sm uppercase tracking-[0.2em] text-primary/80 mb-6 font-medium">Kalasin, Thailand</p>
+          <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-neutral mb-8 leading-[1.1]" data-i18n="hero.title">
+            {t('hero.title')}
+          </h1>
+          <p class="text-lg sm:text-xl text-neutral/75 mb-10 leading-relaxed max-w-2xl mx-auto" data-i18n="hero.subtitle">
+            {t('hero.subtitle')}
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#follow" class="btn btn-primary btn-lg px-8" data-i18n="hero.cta">{t('hero.cta')}</a>
+            <a href="#subscribe" class="btn btn-outline btn-lg border-primary/40 text-primary hover:bg-primary hover:text-primary-content hover:border-primary" data-i18n="nav.subscribe">{t('nav.subscribe')}</a>
           </div>
         </div>
+
+        <!-- Bottom fade -->
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-base-100 to-transparent"></div>
       </section>
 
       <!-- Story -->
-      <section id="story" class="py-20 px-4">
+      <section id="story" class="py-24 px-4">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl font-semibold mb-8 text-primary" data-i18n="story.title">{t('story.title')}</h2>
-          <div class="space-y-5 text-lg leading-relaxed text-neutral/90">
+          <div class="section-divider"></div>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="story.title">{t('story.title')}</h2>
+          <div class="space-y-6 text-lg leading-relaxed text-neutral/85">
             <p data-i18n="story.p1">{t('story.p1')}</p>
             <p data-i18n="story.p2">{t('story.p2')}</p>
             <p data-i18n="story.p3">{t('story.p3')}</p>
@@ -58,10 +71,11 @@ const t = useTranslations(lang);
       </section>
 
       <!-- How it's built -->
-      <section id="build" class="py-20 px-4 bg-base-200">
+      <section id="build" class="py-24 px-4 bg-base-200 texture">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl font-semibold mb-8 text-primary" data-i18n="build.title">{t('build.title')}</h2>
-          <div class="space-y-5 text-lg leading-relaxed text-neutral/90">
+          <div class="section-divider"></div>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="build.title">{t('build.title')}</h2>
+          <div class="space-y-6 text-lg leading-relaxed text-neutral/85">
             <p data-i18n="build.p1">{t('build.p1')}</p>
             <p data-i18n="build.p2">{t('build.p2')}</p>
           </div>
@@ -69,18 +83,20 @@ const t = useTranslations(lang);
       </section>
 
       <!-- The Place -->
-      <section id="place" class="py-20 px-4">
+      <section id="place" class="py-24 px-4">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl font-semibold mb-8 text-primary" data-i18n="place.title">{t('place.title')}</h2>
-          <p class="text-lg leading-relaxed text-neutral/90" data-i18n="place.p1">{t('place.p1')}</p>
+          <div class="section-divider"></div>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="place.title">{t('place.title')}</h2>
+          <p class="text-lg leading-relaxed text-neutral/85" data-i18n="place.p1">{t('place.p1')}</p>
         </div>
       </section>
 
       <!-- Stay -->
-      <section id="stay" class="py-20 px-4 bg-base-200">
+      <section id="stay" class="py-24 px-4 bg-base-200 texture">
         <div class="container mx-auto max-w-2xl">
-          <h2 class="text-3xl font-semibold mb-8 text-primary" data-i18n="stay.title">{t('stay.title')}</h2>
-          <div class="space-y-5 text-lg leading-relaxed text-neutral/90">
+          <div class="section-divider"></div>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-10 text-neutral" data-i18n="stay.title">{t('stay.title')}</h2>
+          <div class="space-y-6 text-lg leading-relaxed text-neutral/85">
             <p data-i18n="stay.p1">{t('stay.p1')}</p>
             <p data-i18n="stay.p2">{t('stay.p2')}</p>
           </div>
@@ -88,22 +104,27 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Follow -->
-      <section id="follow" class="py-20 px-4">
+      <section id="follow" class="py-24 px-4">
         <div class="container mx-auto max-w-2xl text-center">
-          <h2 class="text-3xl font-semibold mb-8 text-primary" data-i18n="follow.title">{t('follow.title')}</h2>
+          <div class="section-divider"></div>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 text-neutral" data-i18n="follow.title">{t('follow.title')}</h2>
+          <p class="text-neutral/70 mb-10 max-w-md mx-auto">Watch the build as it happens.</p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="https://www.youtube.com/@Olcs%C3%B3h%C3%A1z_f%C3%B6ldb%C5%91l"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-primary btn-lg gap-2"
               data-i18n="follow.youtube"
-            >{t('follow.youtube')}</a>
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              {t('follow.youtube')}
+            </a>
             <a
               href="https://www.youtube.com/watch?v=3Ivy6deGPN8"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-outline"
+              class="btn btn-outline btn-lg border-base-300 hover:border-primary hover:bg-primary hover:text-primary-content"
               data-i18n="follow.featured"
             >{t('follow.featured')}</a>
           </div>
@@ -111,10 +132,10 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Subscribe -->
-      <section id="subscribe" class="py-20 px-4 bg-base-200">
+      <section id="subscribe" class="py-24 px-4 bg-neutral text-neutral-content">
         <div class="container mx-auto max-w-md text-center">
-          <h2 class="text-3xl font-semibold mb-4 text-primary" data-i18n="subscribe.title">{t('subscribe.title')}</h2>
-          <p class="mb-8 text-neutral/80" data-i18n="subscribe.desc">{t('subscribe.desc')}</p>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4" data-i18n="subscribe.title">{t('subscribe.title')}</h2>
+          <p class="mb-10 text-neutral-content/70 leading-relaxed" data-i18n="subscribe.desc">{t('subscribe.desc')}</p>
 
           <form id="subscribe-form" class="flex flex-col sm:flex-row gap-3">
             <input
@@ -122,27 +143,25 @@ const t = useTranslations(lang);
               name="email"
               required
               placeholder={t('subscribe.placeholder')}
-              class="input input-bordered w-full"
+              class="input input-bordered w-full bg-base-100 text-neutral border-0 focus:outline-none focus:ring-2 focus:ring-primary"
               data-i18n-placeholder="subscribe.placeholder"
             />
             <button type="submit" class="btn btn-primary" data-i18n="subscribe.button">{t('subscribe.button')}</button>
           </form>
-          <p id="form-message" class="mt-4 text-sm hidden"></p>
+          <p id="form-message" class="mt-5 text-sm hidden"></p>
         </div>
       </section>
     </main>
 
-    <footer class="footer footer-center p-8 bg-neutral text-neutral-content">
-      <p data-i18n="footer.built">{t('footer.built')}</p>
+    <footer class="py-10 px-4 border-t border-base-300 bg-base-100">
+      <div class="container mx-auto text-center text-sm text-neutral/60">
+        <p data-i18n="footer.built">{t('footer.built')}</p>
+      </div>
     </footer>
   </div>
 
-  <script define:vars={{ ui: { en: {}, th: {} } }}>
-    // Full translations will be injected properly below
-  </script>
-
   <script>
-    import { ui, defaultLang, type Lang } from '../i18n/ui';
+    import { ui, type Lang } from '../i18n/ui';
 
     const translations = ui;
 
@@ -160,39 +179,33 @@ const t = useTranslations(lang);
       localStorage.setItem('lang', lang);
       document.documentElement.lang = lang;
 
-      // Update all elements with data-i18n
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (key && translations[lang][key]) {
-          el.textContent = translations[lang][key];
+        if (key && translations[lang][key as keyof typeof translations['en']]) {
+          el.textContent = translations[lang][key as keyof typeof translations['en']];
         }
       });
 
-      // Update placeholders
       document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
         const key = el.getAttribute('data-i18n-placeholder');
-        if (key && translations[lang][key] && el instanceof HTMLInputElement) {
-          el.placeholder = translations[lang][key];
+        if (key && translations[lang][key as keyof typeof translations['en']] && el instanceof HTMLInputElement) {
+          el.placeholder = translations[lang][key as keyof typeof translations['en']];
         }
       });
 
-      // Update select
       const select = document.getElementById('lang-switcher') as HTMLSelectElement;
       if (select) select.value = lang;
     }
 
-    // Init language
     const initialLang = getStoredLang() || getBrowserLang();
     setLang(initialLang);
 
-    // Language switcher
     document.getElementById('lang-switcher')?.addEventListener('change', (e) => {
       const lang = (e.target as HTMLSelectElement).value as Lang;
       setLang(lang);
     });
 
-    // Subscription form - Web3Forms
-    // Replace YOUR_ACCESS_KEY with your real key from https://web3forms.com
+    // Web3Forms – replace YOUR_ACCESS_KEY
     const form = document.getElementById('subscribe-form') as HTMLFormElement;
     const messageEl = document.getElementById('form-message');
 
