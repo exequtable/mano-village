@@ -29,8 +29,9 @@ export const ui = {
 
     // Build
     'build.title': 'How it is built',
-    'build.p1': 'The walls are made from earthbags, strong sacks filled with soil dug right on the site. They are stacked, tamped, and covered. It is an old technique that works well if you protect it properly from the rain.',
-    'build.p2': 'In Thailand the rainy season is tough on this kind of building, so a lot of care goes into waterproofing. It is slower and harder than it looks, but the result is a house that stays cool and feels connected to the ground.',
+    'build.p1': 'The walls are made from earthbags. These are strong woven polypropylene sacks filled with soil dug on the site. The bags are stacked in courses like giant bricks, tamped solid, and locked together with barbed wire laid between each row. The barbed wire acts like mortar and gives the wall strength.',
+    'build.p2': 'The lower courses are often filled with gravel instead of soil. This stops moisture from rising up into the walls. Above that comes the earth fill. Once the walls are up they are covered with plaster to protect the bags from sun and rain.',
+    'build.p3': 'In Thailand the rainy season is the biggest challenge. Wide roof overhangs, a raised base, good site drainage, and careful waterproofing are essential. When these details are done right, the houses stay cool inside and feel solid and connected to the ground.',
 
     // Place
     'place.title': 'The place',
@@ -76,8 +77,9 @@ export const ui = {
     'story.p3': 'พวกเขาเรียกมันว่า Manó Village บ้านดูเหมือนออกมาจากนิทาน แต่แข็งแรงและจริง',
 
     'build.title': 'วิธีสร้าง',
-    'build.p1': 'ผนังทำจากถุงดิน กระสอบแข็งแรงที่ใส่ดินขุดจากที่ดิน เรียง อัด และปิดทับ เป็นเทคนิคเก่าที่ทำงานได้ดีถ้าป้องกันฝนได้ดี',
-    'build.p2': 'ในประเทศไทยฤดูฝนโหดกับอาคารแบบนี้ จึงต้องระวังเรื่องกันน้ำมาก ช้าและยากกว่าที่เห็น แต่ผลลัพธ์คือบ้านที่เย็นสบายและรู้สึกเชื่อมกับพื้นดิน',
+    'build.p1': 'ผนังทำจากถุงดิน กระสอบโพลีโพรพิลีนที่แข็งแรง ใส่ดินขุดจากที่ดิน เรียงเป็นชั้นเหมือนอิฐขนาดใหญ่ อัดแน่น และยึดด้วยลวดหนามวางระหว่างแต่ละชั้น ลวดหนามทำหน้าที่เหมือนปูนและให้ความแข็งแรงกับผนัง',
+    'build.p2': 'ชั้นล่างมักใส่กรวดแทนดิน เพื่อกันความชื้นไม่ให้ขึ้นไปตามผนัง เหนือจากนั้นจึงเป็นดิน เมื่อผนังขึ้นแล้วจะฉาบปูนเพื่อปกป้องถุงจากแดดและฝน',
+    'build.p3': 'ในประเทศไทยฤดูฝนคือความท้าทายใหญ่ที่สุด หลังคายื่นกว้าง ฐานที่ยกสูง การระบายน้ำที่ดี และการกันน้ำอย่างระมัดระวังจึงจำเป็น เมื่อทำรายละเอียดเหล่านี้ถูก บ้านจะเย็นสบายภายในและรู้สึกแข็งแรง เชื่อมกับพื้นดิน',
 
     'place.title': 'สถานที่',
     'place.p1': 'ชนบทกาฬสินธุ์ เงียบ นาข้าว ชีวิตท้องถิ่น ไม่ใช่แหล่งท่องเที่ยว ที่ที่คุณได้ยินเสียงกบตอนกลางคืน และท้องฟ้ามืดจริงๆ',
