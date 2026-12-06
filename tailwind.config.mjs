@@ -4,18 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        earth: {
-          50: "#faf6f1",
-          100: "#f0e6d8",
-          200: "#e0c9b0",
-          300: "#c9a47e",
-          400: "#b08a5e",
-          500: "#96734a",
-          600: "#7a5c3c",
-          700: "#5c4033",
-          800: "#453427",
-          900: "#2f241c",
-          950: "#1c1510",
+        // Dry Season Dust scale
+        dust: {
+          50: "#F7F3ED",
+          100: "#EFE9E1",
+          200: "#E4DBCF",
+          300: "#D4C7B6",
+          400: "#B8A48E",
+          500: "#9A8470",
+          600: "#7A6656",
+          700: "#6B4E3D",
+          800: "#4A372C",
+          900: "#2A211C",
+          950: "#1F1A16",
+        },
+        clay: {
+          DEFAULT: "#C47B5A",
+          dark: "#A66348",
         },
       },
       fontFamily: {
@@ -28,15 +33,16 @@ export default {
     themes: [
       {
         manovillage: {
-          primary: "#8B6914",
-          "primary-content": "#faf6f1",
-          secondary: "#5c4033",
-          accent: "#c9a47e",
-          neutral: "#3d3229",
-          "neutral-content": "#f0e6d8",
-          "base-100": "#faf6f1",
-          "base-200": "#f2ebe1",
-          "base-300": "#e5d7c4",
+          primary: "#6B4E3D",
+          "primary-content": "#F7F3ED",
+          secondary: "#4A372C",
+          accent: "#C47B5A",
+          "accent-content": "#1F1A16",
+          neutral: "#1F1A16",
+          "neutral-content": "#EFE9E1",
+          "base-100": "#EFE9E1",
+          "base-200": "#E4DBCF",
+          "base-300": "#D4C7B6",
           info: "#3abff8",
           success: "#36d399",
           warning: "#fbbd23",
