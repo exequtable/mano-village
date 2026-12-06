@@ -52,10 +52,15 @@ export const ui = {
     "stay.p2":
       "For now it is still under construction. You can follow the progress on their YouTube channel.",
 
+    // Barbara
+    "barbara.title": "A visit from Barbara",
+    "barbara.p1":
+      "Hungarian YouTuber Barbara travelled to Kalasin to see the project in person. In her video she walks through the site with József and Mukda, looks at how the earthbag walls are made, and talks about the challenges of building this way in a rainy climate. It is a longer, unhurried look at the people and the work.",
+    "barbara.watch": "Watch the video",
+
     // Follow
     "follow.title": "Follow the journey",
     "follow.youtube": "YouTube channel",
-    "follow.featured": "Featured on Barbara",
     "follow.subscribers": "subscribers",
 
     // Subscribe
@@ -110,9 +115,13 @@ export const ui = {
     "stay.p2":
       "ตอนนี้ยังอยู่ระหว่างก่อสร้าง คุณสามารถติดตามความคืบหน้าได้บนช่อง YouTube ของพวกเขา",
 
+    "barbara.title": "การเยือนของ Barbara",
+    "barbara.p1":
+      "ยูทูบเบอร์ชาวฮังการี Barbara เดินทางมาที่กาฬสินธุ์เพื่อดูโครงการด้วยตาตัวเอง ในวิดีโอเธอเดินสำรวจพื้นที่กับ József และ Mukda ดูวิธีสร้างผนังถุงดิน และพูดถึงความท้าทายของการสร้างแบบนี้ในสภาพอากาศที่มีฝน เป็นมุมมองที่ยาวและไม่เร่งรีบเกี่ยวกับคนและงาน",
+    "barbara.watch": "ดูวิดีโอ",
+
     "follow.title": "ติดตามการเดินทาง",
     "follow.youtube": "ช่อง YouTube",
-    "follow.featured": "ปรากฏในช่องของ Barbara",
     "follow.subscribers": "ผู้ติดตาม",
 
     "subscribe.title": "รับอัปเดต",
