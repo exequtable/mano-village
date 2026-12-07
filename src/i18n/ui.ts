@@ -94,6 +94,8 @@ export const ui = {
     "follow.blurb": "Watch the build as it happens.",
     "follow.youtube": "YouTube channel",
     "follow.subscribers": "subscribers",
+    "follow.videos": "videos",
+    "follow.newVideo": "New video up today",
 
     "subscribe.title": "Get updates",
     "subscribe.desc":
@@ -194,6 +196,8 @@ export const ui = {
     "follow.blurb": "ดูการก่อสร้างไปพร้อมกัน",
     "follow.youtube": "ช่อง YouTube",
     "follow.subscribers": "ผู้ติดตาม",
+    "follow.videos": "วิดีโอ",
+    "follow.newVideo": "มีวิดีโอใหม่วันนี้",
 
     "subscribe.title": "รับอัปเดต",
     "subscribe.desc": "ทิ้งอีเมลไว้ เราจะแจ้งเมื่อบังกะโลพร้อมหรือเมื่อมีการอัปเดตที่น่าสนใจ",
