@@ -9,20 +9,21 @@ export const defaultLang: Lang = "en";
 
 export const ui = {
   en: {
-    // Navigation
     "nav.story": "The Story",
     "nav.build": "How we build",
+    "nav.timeline": "Build steps",
+    "nav.gallery": "Gallery",
     "nav.place": "The Place",
     "nav.stay": "Stay",
     "nav.follow": "Follow",
+    "nav.menu": "Menu",
+    "nav.close": "Close",
 
-    // Hero
     "hero.title": "Mano Village",
     "hero.subtitle":
       "We are building earth bungalows in rural Kalasin, Thailand, by hand, using the soil from our own land.",
     "hero.cta": "Follow the build",
 
-    // Story
     "story.title": "The story",
     "story.p1":
       "József is from Hungary. He spent years in construction there. Mukda is Thai. Together they decided to build something of their own in the countryside of Kalasin.",
@@ -31,7 +32,6 @@ export const ui = {
     "story.p3":
       "They call it Manó Village. The houses feel a bit like something out of a storybook, but they are solid and real.",
 
-    // Build
     "build.title": "How it is built",
     "build.p1":
       "The walls are made from earthbags. These are strong woven polypropylene sacks filled with soil dug on the site. The bags are stacked in courses like giant bricks, tamped solid, and locked together with barbed wire laid between each row. The barbed wire acts like mortar and gives the wall strength.",
@@ -40,39 +40,69 @@ export const ui = {
     "build.p3":
       "In Thailand the rainy season is the biggest challenge. Wide roof overhangs, a raised base, good site drainage, and careful waterproofing are essential. When these details are done right, the houses stay cool inside and feel solid and connected to the ground.",
 
-    // Place
+    "timeline.title": "Build steps",
+    "timeline.intro":
+      "Work on the first bungalow started in February 2026. It is nearly finished. Foundations for two more are already underway. Over time they plan many more, likely more than ten.",
+    "timeline.s1.title": "Foundation and base",
+    "timeline.s1.desc":
+      "A raised base and lower courses filled with gravel keep ground moisture out of the walls.",
+    "timeline.s2.title": "Filling the bags",
+    "timeline.s2.desc":
+      "Soil from the site is packed into woven polypropylene bags. Each bag is tamped until it is solid.",
+    "timeline.s3.title": "Stacking the courses",
+    "timeline.s3.desc":
+      "Bags are laid in rows like giant bricks. Barbed wire between courses locks them together.",
+    "timeline.s4.title": "Raising the walls",
+    "timeline.s4.desc":
+      "Course by course the walls go up. Openings for doors and windows are set as the wall rises.",
+    "timeline.s5.title": "Plaster and waterproofing",
+    "timeline.s5.desc":
+      "Plaster covers the bags and protects them from sun and rain. Careful detailing matters in a wet climate.",
+    "timeline.s6.title": "Roof and overhangs",
+    "timeline.s6.desc":
+      "A wide roof keeps rain off the walls. Good drainage around the building finishes the job.",
+
+    "gallery.title": "From the land",
+    "gallery.hint": "Tap an image to view it larger.",
+    "gallery.land": "The land",
+    "gallery.build": "The build",
+    "gallery.bags": "Earthbags",
+    "gallery.walls": "Walls rising",
+    "gallery.interior": "Interior",
+    "gallery.landscape": "Kalasin landscape",
+    "gallery.close": "Close",
+    "gallery.prev": "Previous",
+    "gallery.next": "Next",
+
     "place.title": "The place",
     "place.p1":
       "Rural Kalasin. Quiet. Rice fields. Local life. Not a tourist area. The kind of place where you hear the frogs at night and the sky is actually dark.",
 
-    // Stay
     "stay.title": "Staying here",
     "stay.p1":
       "When the bungalows are ready, people will be able to rent them for short stays. Simple rooms, natural materials, no luxury packaging, just a quiet place to sleep in a house made of earth.",
     "stay.p2":
       "For now it is still under construction. You can follow the progress on their YouTube channel.",
 
-    // Barbara
     "barbara.title": "A visit from Barbara",
     "barbara.p1":
       "Hungarian YouTuber Barbara travelled to Kalasin to see the project in person. In her video she walks through the site with József and Mukda, looks at how the earthbag walls are made, and talks about the challenges of building this way in a rainy climate. It is a longer, unhurried look at the people and the work.",
     "barbara.watch": "Watch the video",
 
-    // Follow
     "follow.title": "Follow the journey",
+    "follow.blurb": "Watch the build as it happens.",
     "follow.youtube": "YouTube channel",
     "follow.subscribers": "subscribers",
 
-    // Subscribe
     "subscribe.title": "Get updates",
     "subscribe.desc":
       "Leave your email and we will let you know when the bungalows are ready or when something interesting happens on the build.",
     "subscribe.placeholder": "Your email",
     "subscribe.button": "Subscribe",
+    "subscribe.sending": "Sending…",
     "subscribe.success": "Thanks, you are on the list.",
     "subscribe.error": "Something went wrong. Please try again.",
 
-    // Footer
     "footer.built":
       "Mano Village is being built by József and Mukda in Kalasin, Thailand.",
     "footer.website": "Website by Exequtable",
@@ -80,9 +110,13 @@ export const ui = {
   th: {
     "nav.story": "เรื่องราว",
     "nav.build": "วิธีสร้าง",
+    "nav.timeline": "ขั้นตอนก่อสร้าง",
+    "nav.gallery": "แกลเลอรี",
     "nav.place": "สถานที่",
     "nav.stay": "เข้าพัก",
     "nav.follow": "ติดตาม",
+    "nav.menu": "เมนู",
+    "nav.close": "ปิด",
 
     "hero.title": "Mano Village",
     "hero.subtitle":
@@ -105,6 +139,40 @@ export const ui = {
     "build.p3":
       "ในประเทศไทยฤดูฝนคือความท้าทายใหญ่ที่สุด หลังคายื่นกว้าง ฐานที่ยกสูง การระบายน้ำที่ดี และการกันน้ำอย่างระมัดระวังจึงจำเป็น เมื่อทำรายละเอียดเหล่านี้ถูก บ้านจะเย็นสบายภายในและรู้สึกแข็งแรง เชื่อมกับพื้นดิน",
 
+    "timeline.title": "ขั้นตอนก่อสร้าง",
+    "timeline.intro":
+      "เริ่มสร้างบังกะโลหลังแรกในเดือนกุมภาพันธ์ 2026 ตอนนี้ใกล้เสร็จแล้ว ฐานของอีกสองหลังก็เริ่มแล้ว ในอนาคตมีแผนสร้างอีกหลายหลัง น่าจะมากกว่าสิบหลัง",
+    "timeline.s1.title": "ฐานรากและฐาน",
+    "timeline.s1.desc":
+      "ฐานที่ยกสูงและชั้นล่างที่ใส่กรวดช่วยกันความชื้นจากพื้นดินไม่ให้เข้าผนัง",
+    "timeline.s2.title": "ใส่ดินลงถุง",
+    "timeline.s2.desc":
+      "ดินจากที่ดินถูกอัดลงในกระสอบโพลีโพรพิลีน แต่ละถุงถูกอัดจนแน่น",
+    "timeline.s3.title": "เรียงชั้น",
+    "timeline.s3.desc":
+      "ถุงถูกวางเป็นแถวเหมือนอิฐขนาดใหญ่ ลวดหนามระหว่างชั้นยึดให้แน่น",
+    "timeline.s4.title": "ยกผนัง",
+    "timeline.s4.desc":
+      "ทีละชั้นผนังสูงขึ้น ช่องประตูและหน้าต่างถูกจัดไว้ขณะก่อผนัง",
+    "timeline.s5.title": "ฉาบปูนและกันน้ำ",
+    "timeline.s5.desc":
+      "ปูนฉาบปกคลุมถุงและป้องกันแดดฝน รายละเอียดสำคัญในสภาพอากาศชื้น",
+    "timeline.s6.title": "หลังคาและชายคา",
+    "timeline.s6.desc":
+      "หลังคายื่นกว้างกันฝนไม่ให้โดนผนัง การระบายน้ำรอบอาคารทำให้เสร็จสมบูรณ์",
+
+    "gallery.title": "จากผืนดิน",
+    "gallery.hint": "แตะรูปเพื่อดูขนาดใหญ่",
+    "gallery.land": "ที่ดิน",
+    "gallery.build": "การก่อสร้าง",
+    "gallery.bags": "ถุงดิน",
+    "gallery.walls": "ผนังสูงขึ้น",
+    "gallery.interior": "ภายใน",
+    "gallery.landscape": "ทิวทัศน์กาฬสินธุ์",
+    "gallery.close": "ปิด",
+    "gallery.prev": "ก่อนหน้า",
+    "gallery.next": "ถัดไป",
+
     "place.title": "สถานที่",
     "place.p1":
       "ชนบทกาฬสินธุ์ เงียบ นาข้าว ชีวิตท้องถิ่น ไม่ใช่แหล่งท่องเที่ยว ที่ที่คุณได้ยินเสียงกบตอนกลางคืน และท้องฟ้ามืดจริงๆ",
@@ -121,6 +189,7 @@ export const ui = {
     "barbara.watch": "ดูวิดีโอ",
 
     "follow.title": "ติดตามการเดินทาง",
+    "follow.blurb": "ดูการก่อสร้างไปพร้อมกัน",
     "follow.youtube": "ช่อง YouTube",
     "follow.subscribers": "ผู้ติดตาม",
 
@@ -128,6 +197,7 @@ export const ui = {
     "subscribe.desc": "ทิ้งอีเมลไว้ เราจะแจ้งเมื่อบังกะโลพร้อมหรือเมื่อมีการอัปเดตที่น่าสนใจ",
     "subscribe.placeholder": "อีเมลของคุณ",
     "subscribe.button": "สมัคร",
+    "subscribe.sending": "กำลังส่ง…",
     "subscribe.success": "ขอบคุณ คุณอยู่ในรายชื่อแล้ว",
     "subscribe.error": "มีบางอย่างผิดพลาด กรุณาลองอีกครั้ง",
 
