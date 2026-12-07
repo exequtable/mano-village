@@ -81,8 +81,9 @@ export const ui = {
     "stay.title": "Staying here",
     "stay.p1":
       "When the bungalows are ready, people will be able to rent them for short stays. Simple rooms, natural materials, no luxury packaging, just a quiet place to sleep in a house made of earth.",
-    "stay.p2":
-      "For now it is still under construction. You can follow the progress on their YouTube channel.",
+    "stay.p2a": "For now it is still under construction. You can follow the progress on ",
+    "stay.p2link": "their YouTube channel",
+    "stay.p2b": ".",
 
     "barbara.title": "A visit from Barbara",
     "barbara.p1":
@@ -180,8 +181,9 @@ export const ui = {
     "stay.title": "เข้าพักที่นี่",
     "stay.p1":
       "เมื่อบังกะโลพร้อม ผู้คนจะสามารถเช่าพักระยะสั้นได้ ห้องเรียบง่าย วัสดุธรรมชาติ ไม่หรูหรา แค่ที่เงียบสงบสำหรับนอนในบ้านที่ทำจากดิน",
-    "stay.p2":
-      "ตอนนี้ยังอยู่ระหว่างก่อสร้าง คุณสามารถติดตามความคืบหน้าได้บนช่อง YouTube ของพวกเขา",
+    "stay.p2a": "ตอนนี้ยังอยู่ระหว่างก่อสร้าง คุณสามารถติดตามความคืบหน้าได้บน",
+    "stay.p2link": "ช่อง YouTube ของพวกเขา",
+    "stay.p2b": "",
 
     "barbara.title": "การเยือนของ Barbara",
     "barbara.p1":
