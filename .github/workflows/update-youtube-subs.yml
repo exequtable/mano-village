@@ -1,22 +1,22 @@
-name: Update YouTube subscriber count
+name: Update YouTube channel stats
 
 on:
   schedule:
     # Runs once a day at 06:00 UTC
     - cron: '0 6 * * *'
-  workflow_dispatch: # allows manual runs from the Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-subs:
+  update-stats:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch subscriber count
+      - name: Fetch channel stats
         id: fetch
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -28,21 +28,18 @@ jobs:
             exit 1
           fi
 
-          # Channel ID for @Olcsóház_földből (more reliable than forHandle with special chars)
           CHANNEL_ID="UCLF9-bwUTk5t1DvAsch3OlA"
 
-          RESPONSE=$(curl -sS "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}")
+          RESPONSE=$(curl -sS "https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}")
 
-          echo "API response:"
+          echo "Channel API response:"
           echo "$RESPONSE"
 
-          # Ensure response is valid JSON
           if ! echo "$RESPONSE" | jq empty 2>/dev/null; then
             echo "Response is not valid JSON"
             exit 1
           fi
 
-          # Check for API error
           ERROR=$(echo "$RESPONSE" | jq -r '.error.message // empty')
           if [ -n "$ERROR" ]; then
             echo "YouTube API error: $ERROR"
@@ -50,19 +47,45 @@ jobs:
           fi
 
           COUNT=$(echo "$RESPONSE" | jq -r '.items[0].statistics.subscriberCount // empty')
+          VIDEO_COUNT=$(echo "$RESPONSE" | jq -r '.items[0].statistics.videoCount // empty')
+          UPLOADS_PLAYLIST=$(echo "$RESPONSE" | jq -r '.items[0].contentDetails.relatedPlaylists.uploads // empty')
 
           if [ -z "$COUNT" ] || [ "$COUNT" = "null" ]; then
             echo "Failed to get subscriber count from response"
             exit 1
           fi
 
-          # Format for display (e.g. 1234 → 1.2K)
+          if [ -z "$VIDEO_COUNT" ] || [ "$VIDEO_COUNT" = "null" ]; then
+            echo "Failed to get video count from response"
+            exit 1
+          fi
+
           if [ "$COUNT" -ge 1000000 ]; then
             FORMATTED=$(awk "BEGIN { printf \"%.1f\", $COUNT/1000000 }" | sed 's/\.0$//')M
           elif [ "$COUNT" -ge 1000 ]; then
             FORMATTED=$(awk "BEGIN { printf \"%.1f\", $COUNT/1000 }" | sed 's/\.0$//')K
           else
             FORMATTED=$COUNT
+          fi
+
+          LATEST_PUBLISHED=""
+          HAS_NEW_TODAY=false
+
+          if [ -n "$UPLOADS_PLAYLIST" ] && [ "$UPLOADS_PLAYLIST" != "null" ]; then
+            PLAYLIST_RESPONSE=$(curl -sS "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${UPLOADS_PLAYLIST}&maxResults=1&key=${YOUTUBE_API_KEY}")
+            echo "Playlist API response:"
+            echo "$PLAYLIST_RESPONSE"
+
+            if echo "$PLAYLIST_RESPONSE" | jq empty 2>/dev/null; then
+              LATEST_PUBLISHED=$(echo "$PLAYLIST_RESPONSE" | jq -r '.items[0].snippet.publishedAt // empty')
+              if [ -n "$LATEST_PUBLISHED" ] && [ "$LATEST_PUBLISHED" != "null" ]; then
+                LATEST_DATE=$(echo "$LATEST_PUBLISHED" | cut -c1-10)
+                TODAY_UTC=$(date -u +"%Y-%m-%d")
+                if [ "$LATEST_DATE" = "$TODAY_UTC" ]; then
+                  HAS_NEW_TODAY=true
+                fi
+              fi
+            fi
           fi
 
           UPDATED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
@@ -72,11 +95,14 @@ jobs:
           {
             "subscriberCount": $COUNT,
             "formatted": "$FORMATTED",
+            "videoCount": $VIDEO_COUNT,
+            "latestVideoPublishedAt": "$LATEST_PUBLISHED",
+            "hasNewVideoToday": $HAS_NEW_TODAY,
             "updatedAt": "$UPDATED_AT"
           }
           EOF
 
-          echo "Updated to $FORMATTED ($COUNT) subscribers"
+          echo "Subscribers: $FORMATTED ($COUNT), videos: $VIDEO_COUNT, new today: $HAS_NEW_TODAY"
 
       - name: Commit and push if changed
         run: |
@@ -84,10 +110,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           if git diff --quiet public/youtube-stats.json; then
-            echo "No change in subscriber count"
+            echo "No change in YouTube stats"
             exit 0
           fi
 
           git add public/youtube-stats.json
-          git commit -m "chore: update YouTube subscriber count"
+          git commit -m "chore: update YouTube channel stats"
           git push
