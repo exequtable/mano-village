@@ -10,12 +10,12 @@ const t = useTranslations(lang);
   <div id="app" class="flex flex-col min-h-screen">
     <!-- Header -->
     <header class="navbar bg-base-100/90 backdrop-blur-md sticky top-0 z-50 border-b border-base-300/60">
-      <div class="container mx-auto px-5 lg:px-10 flex justify-between items-center h-16">
+      <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12 xl:px-16 flex justify-between items-center h-16">
         <a href="/" class="text-lg font-semibold tracking-tight text-primary">
           Mano Village
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral/70">
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral/70">
           <a
             href="#story"
             class="hover:text-primary transition-colors"
@@ -73,15 +73,15 @@ const t = useTranslations(lang);
           style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"
         ></div>
 
-        <div class="relative z-10 container mx-auto px-5 text-center max-w-3xl pt-20 pb-28">
+        <div class="relative z-10 mx-auto w-full max-w-[1400px] px-6 lg:px-12 xl:px-16 text-center pt-20 pb-28">
           <h1
-            class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-dust-50 mb-8 leading-[1.05]"
+            class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-dust-50 mb-8 leading-[1.05] max-w-4xl mx-auto"
             data-i18n="hero.title"
           >
             {t("hero.title")}
           </h1>
           <p
-            class="text-lg sm:text-xl text-dust-200/90 mb-12 leading-relaxed max-w-xl mx-auto"
+            class="text-lg sm:text-xl text-dust-200/90 mb-12 leading-relaxed max-w-2xl mx-auto"
             data-i18n="hero.subtitle"
           >
             {t("hero.subtitle")}
@@ -97,8 +97,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Story -->
-      <section id="story" class="py-28 px-5">
-        <div class="container mx-auto max-w-2xl">
+      <section id="story" class="py-28 px-6 lg:px-12 xl:px-16">
+        <div class="mx-auto w-full max-w-3xl">
           <h2
             class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
             data-i18n="story.title"
@@ -114,9 +114,9 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Image placeholders - location -->
-      <section class="px-5 pb-8">
-        <div class="container mx-auto max-w-5xl">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <section class="px-6 lg:px-12 xl:px-16 pb-8">
+        <div class="mx-auto w-full max-w-[1400px]">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div class="aspect-[4/3] bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
               Photo of the land
             </div>
@@ -128,8 +128,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- How it's built -->
-      <section id="build" class="py-28 px-5 bg-base-200">
-        <div class="container mx-auto max-w-2xl">
+      <section id="build" class="py-28 px-6 lg:px-12 xl:px-16 bg-base-200">
+        <div class="mx-auto w-full max-w-3xl">
           <h2
             class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
             data-i18n="build.title"
@@ -145,9 +145,9 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Image placeholders - construction -->
-      <section class="px-5 py-8 bg-base-200">
-        <div class="container mx-auto max-w-5xl">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section class="px-6 lg:px-12 xl:px-16 py-8 bg-base-200">
+        <div class="mx-auto w-full max-w-[1400px]">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="aspect-square bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
               Earthbags
             </div>
@@ -162,8 +162,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- The Place -->
-      <section id="place" class="py-28 px-5">
-        <div class="container mx-auto max-w-2xl">
+      <section id="place" class="py-28 px-6 lg:px-12 xl:px-16">
+        <div class="mx-auto w-full max-w-3xl">
           <h2
             class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
             data-i18n="place.title"
@@ -180,8 +180,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Image placeholder - landscape -->
-      <section class="px-5 pb-8">
-        <div class="container mx-auto max-w-5xl">
+      <section class="px-6 lg:px-12 xl:px-16 pb-8">
+        <div class="mx-auto w-full max-w-[1400px]">
           <div class="aspect-[21/9] bg-base-300 rounded-lg flex items-center justify-center text-neutral/40 text-sm">
             Landscape of Kalasin
           </div>
@@ -189,8 +189,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Stay -->
-      <section id="stay" class="py-28 px-5 bg-base-200">
-        <div class="container mx-auto max-w-2xl">
+      <section id="stay" class="py-28 px-6 lg:px-12 xl:px-16 bg-base-200">
+        <div class="mx-auto w-full max-w-3xl">
           <h2
             class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
             data-i18n="stay.title"
@@ -205,8 +205,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Barbara -->
-      <section id="barbara" class="py-28 px-5">
-        <div class="container mx-auto max-w-2xl">
+      <section id="barbara" class="py-28 px-6 lg:px-12 xl:px-16">
+        <div class="mx-auto w-full max-w-3xl">
           <h2
             class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-neutral"
             data-i18n="barbara.title"
@@ -238,8 +238,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Follow -->
-      <section id="follow" class="py-28 px-5 bg-base-200">
-        <div class="container mx-auto max-w-2xl text-center">
+      <section id="follow" class="py-28 px-6 lg:px-12 xl:px-16 bg-base-200">
+        <div class="mx-auto w-full max-w-3xl text-center">
           <h2
             class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 text-neutral"
             data-i18n="follow.title"
@@ -275,8 +275,8 @@ const t = useTranslations(lang);
       </section>
 
       <!-- Subscribe -->
-      <section id="subscribe" class="py-28 px-5 bg-dust-950 text-dust-50">
-        <div class="container mx-auto max-w-md text-center">
+      <section id="subscribe" class="py-28 px-6 lg:px-12 xl:px-16 bg-dust-950 text-dust-50">
+        <div class="mx-auto w-full max-w-lg text-center">
           <h2
             class="text-3xl md:text-4xl font-semibold tracking-tight mb-5"
             data-i18n="subscribe.title"
@@ -312,10 +312,20 @@ const t = useTranslations(lang);
       </section>
     </main>
 
-    <footer class="py-12 px-5 border-t border-base-300 bg-base-100">
-      <div class="container mx-auto text-center text-sm text-neutral/50 space-y-2">
+    <footer class="py-12 px-6 lg:px-12 xl:px-16 border-t border-base-300 bg-base-100">
+      <div class="mx-auto w-full max-w-[1400px] text-center text-sm text-neutral/50 space-y-2">
         <p data-i18n="footer.built">{t("footer.built")}</p>
-        <p data-i18n="footer.website">{t("footer.website")}</p>
+        <p>
+          <a
+            href="https://github.com/exequtable"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-primary transition-colors underline-offset-2 hover:underline"
+            data-i18n="footer.website"
+          >
+            {t("footer.website")}
+          </a>
+        </p>
       </div>
     </footer>
   </div>
