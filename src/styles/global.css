@@ -37,9 +37,51 @@ body {
   transform: translateY(0);
 }
 
-/* Hero parallax layer */
-.hero-parallax {
-  will-change: transform;
+/* Hero carousel */
+.hero-carousel {
+  isolation: isolate;
+}
+
+.hero-slide {
+  will-change: opacity;
+}
+
+.hero-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: rgba(239, 233, 225, 0.35);
+  border: 0;
+  padding: 0;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.hero-dot.is-active {
+  background: #efe9e1;
+  transform: scale(1.25);
+}
+
+.hero-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(239, 233, 225, 0.25);
+  background: rgba(31, 26, 22, 0.35);
+  color: #efe9e1;
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hero-nav-btn:hover {
+  background: rgba(31, 26, 22, 0.55);
+  border-color: rgba(239, 233, 225, 0.45);
 }
 
 /* Language switcher pills */
