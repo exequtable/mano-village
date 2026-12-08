@@ -116,7 +116,13 @@ const heroSlides = [
           }
         </div>
 
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dust-950/80 via-dust-950/35 to-dust-950/20"></div>
+        <div
+          id="hero-mouse-overlay"
+          class="hero-mouse-overlay pointer-events-none absolute inset-0 z-[5]"
+          aria-hidden="true"
+        ></div>
+
+        <div class="pointer-events-none absolute inset-0 z-[6] bg-gradient-to-t from-dust-950/80 via-dust-950/35 to-dust-950/20"></div>
 
         <div class="relative z-10 h-full flex flex-col justify-end pb-16 sm:pb-20 px-6 lg:px-12 xl:px-16">
           <div class="mx-auto w-full max-w-[1400px]">
@@ -495,6 +501,62 @@ const heroSlides = [
 
       show(0);
       start();
+    })();
+
+    (() => {
+      const root = document.getElementById("hero");
+      const overlay = document.getElementById("hero-mouse-overlay");
+      if (!root || !overlay) return;
+      if (!window.matchMedia("(pointer: fine)").matches) return;
+
+      let targetX = 0.5;
+      let targetY = 0.5;
+      let currentX = 0.5;
+      let currentY = 0.5;
+      let active = false;
+      let raf = 0;
+
+      function paint() {
+        const ease = 0.12;
+        currentX += (targetX - currentX) * ease;
+        currentY += (targetY - currentY) * ease;
+        overlay.style.setProperty("--mx", `${(currentX * 100).toFixed(2)}%`);
+        overlay.style.setProperty("--my", `${(currentY * 100).toFixed(2)}%`);
+        const dx = Math.abs(targetX - currentX);
+        const dy = Math.abs(targetY - currentY);
+        if (dx > 0.0005 || dy > 0.0005 || active) {
+          raf = requestAnimationFrame(paint);
+        } else {
+          raf = 0;
+        }
+      }
+
+      function kick() {
+        if (!raf) raf = requestAnimationFrame(paint);
+      }
+
+      root.addEventListener("pointermove", (e) => {
+        const rect = root.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = (e.clientX - rect.left) / rect.width;
+        targetY = (e.clientY - rect.top) / rect.height;
+        if (!active) {
+          active = true;
+          overlay.classList.add("is-active");
+        }
+        kick();
+      });
+
+      root.addEventListener("pointerleave", () => {
+        active = false;
+        overlay.classList.remove("is-active");
+        targetX = 0.5;
+        targetY = 0.5;
+        kick();
+      });
+
+      overlay.style.setProperty("--mx", "50%");
+      overlay.style.setProperty("--my", "50%");
     })();
 
     const drawer = document.getElementById("mobile-drawer");
