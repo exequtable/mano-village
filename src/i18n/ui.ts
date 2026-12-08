@@ -24,6 +24,10 @@ export const ui = {
     "hero.subtitle":
       "We are building earth bungalows in rural Kalasin, Thailand, by hand, using the soil from our own land.",
     "hero.cta": "Follow the build",
+    "hero.slide1": "The land",
+    "hero.slide2": "The build",
+    "hero.slide3": "Earth walls",
+    "hero.slide4": "Kalasin",
 
     "story.title": "The story",
     "story.p1":
@@ -135,6 +139,10 @@ export const ui = {
     "hero.subtitle":
       "เรากำลังสร้างบังกะโลดินในชนบทกาฬสินธุ์ ประเทศไทย ด้วยมือ โดยใช้ดินจากที่ดินของเราเอง",
     "hero.cta": "ติดตามการก่อสร้าง",
+    "hero.slide1": "ที่ดิน",
+    "hero.slide2": "การก่อสร้าง",
+    "hero.slide3": "ผนังดิน",
+    "hero.slide4": "กาฬสินธุ์",
 
     "story.title": "เรื่องราว",
     "story.p1":
