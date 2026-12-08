@@ -46,6 +46,31 @@ body {
   will-change: opacity;
 }
 
+/* Mouse-follow spotlight */
+.hero-mouse-overlay {
+  --mx: 50%;
+  --my: 50%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    480px circle at var(--mx) var(--my),
+    rgba(196, 123, 90, 0.28) 0%,
+    rgba(196, 123, 90, 0.1) 28%,
+    transparent 62%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.hero-mouse-overlay.is-active {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .hero-mouse-overlay {
+    display: none;
+  }
+}
+
 .hero-dot {
   width: 0.55rem;
   height: 0.55rem;
