@@ -82,7 +82,8 @@ export const ui = {
     "stay.title": "Staying here",
     "stay.p1":
       "When the bungalows are ready, people will be able to rent them for short stays. Simple rooms, natural materials, no luxury packaging, just a quiet place to sleep in a house made of earth.",
-    "stay.p2a": "For now it is still under construction. You can follow the progress on ",
+    "stay.p2a":
+      "For now it is still under construction. You can follow the progress on ",
     "stay.p2link": "their YouTube channel",
     "stay.p2b": ".",
 
@@ -155,20 +156,15 @@ export const ui = {
     "timeline.intro":
       "เริ่มสร้างบังกะโลหลังแรกในเดือนกุมภาพันธ์ 2026 ตอนนี้ใกล้เสร็จแล้ว ฐานของอีกสองหลังก็เริ่มแล้ว ในอนาคตมีแผนสร้างอีกหลายหลัง น่าจะมากกว่าสิบหลัง",
     "timeline.s1.title": "ฐานรากและฐาน",
-    "timeline.s1.desc":
-      "ฐานที่ยกสูงและชั้นล่างที่ใส่กรวดช่วยกันความชื้นจากพื้นดินไม่ให้เข้าผนัง",
+    "timeline.s1.desc": "ฐานที่ยกสูงและชั้นล่างที่ใส่กรวดช่วยกันความชื้นจากพื้นดินไม่ให้เข้าผนัง",
     "timeline.s2.title": "ใส่ดินลงถุง",
-    "timeline.s2.desc":
-      "ดินจากที่ดินถูกอัดลงในกระสอบโพลีโพรพิลีน แต่ละถุงถูกอัดจนแน่น",
+    "timeline.s2.desc": "ดินจากที่ดินถูกอัดลงในกระสอบโพลีโพรพิลีน แต่ละถุงถูกอัดจนแน่น",
     "timeline.s3.title": "เรียงชั้น",
-    "timeline.s3.desc":
-      "ถุงถูกวางเป็นแถวเหมือนอิฐขนาดใหญ่ ลวดหนามระหว่างชั้นยึดให้แน่น",
+    "timeline.s3.desc": "ถุงถูกวางเป็นแถวเหมือนอิฐขนาดใหญ่ ลวดหนามระหว่างชั้นยึดให้แน่น",
     "timeline.s4.title": "ยกผนัง",
-    "timeline.s4.desc":
-      "ทีละชั้นผนังสูงขึ้น ช่องประตูและหน้าต่างถูกจัดไว้ขณะก่อผนัง",
+    "timeline.s4.desc": "ทีละชั้นผนังสูงขึ้น ช่องประตูและหน้าต่างถูกจัดไว้ขณะก่อผนัง",
     "timeline.s5.title": "ฉาบปูนและกันน้ำ",
-    "timeline.s5.desc":
-      "ปูนฉาบปกคลุมถุงและป้องกันแดดฝน รายละเอียดสำคัญในสภาพอากาศชื้น",
+    "timeline.s5.desc": "ปูนฉาบปกคลุมถุงและป้องกันแดดฝน รายละเอียดสำคัญในสภาพอากาศชื้น",
     "timeline.s6.title": "หลังคาและชายคา",
     "timeline.s6.desc":
       "หลังคายื่นกว้างกันฝนไม่ให้โดนผนัง การระบายน้ำรอบอาคารทำให้เสร็จสมบูรณ์",
