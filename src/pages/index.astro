@@ -22,6 +22,13 @@ const timelineSteps = [
   { title: "timeline.s5.title", desc: "timeline.s5.desc" },
   { title: "timeline.s6.title", desc: "timeline.s6.desc" },
 ] as const;
+
+const heroSlides = [
+  { key: "hero.slide1", tone: "from-[#3a2a22] to-[#6b4e3d]" },
+  { key: "hero.slide2", tone: "from-[#2c241c] to-[#5c4033]" },
+  { key: "hero.slide3", tone: "from-[#4a3428] to-[#8b6350]" },
+  { key: "hero.slide4", tone: "from-[#1f1a16] to-[#6b4e3d]" },
+] as const;
 ---
 
 <Layout title="Mano Village" lang={lang}>
@@ -78,14 +85,84 @@ const timelineSteps = [
     </aside>
 
     <main class="flex-1">
-      <section class="relative min-h-svh flex items-center justify-center overflow-hidden bg-dust-950">
-        <div class="hero-parallax absolute inset-0 opacity-[0.07] pointer-events-none" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
-        <div class="hero-parallax absolute inset-0 bg-gradient-to-b from-dust-900/20 via-transparent to-dust-950/40 pointer-events-none"></div>
-        <div class="relative z-10 mx-auto w-full max-w-[1400px] px-6 lg:px-12 xl:px-16 text-center pt-20 pb-28">
-          <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-dust-50 mb-8 leading-[1.05] max-w-4xl mx-auto" data-i18n="hero.title">{t("hero.title")}</h1>
-          <p class="text-lg sm:text-xl text-dust-200/90 mb-12 leading-relaxed max-w-2xl mx-auto" data-i18n="hero.subtitle">{t("hero.subtitle")}</p>
-          <a href="#follow" class="btn btn-lg bg-dust-100 text-dust-950 hover:bg-dust-50 border-0 px-10" data-i18n="hero.cta">{t("hero.cta")}</a>
+      <section
+        id="hero"
+        class="hero-carousel relative h-[calc(100svh-4rem)] max-h-[calc(100svh-4rem)] overflow-hidden bg-dust-950"
+        aria-roledescription="carousel"
+        aria-label="Mano Village"
+      >
+        <div class="hero-track absolute inset-0" id="hero-track">
+          {
+            heroSlides.map((slide, i) => (
+              <div
+                class:list={[
+                  "hero-slide absolute inset-0 transition-opacity duration-700 ease-out",
+                  i === 0 ? "is-active opacity-100" : "opacity-0",
+                ]}
+                data-hero-slide={i}
+                aria-hidden={i === 0 ? "false" : "true"}
+              >
+                <div class={`absolute inset-0 bg-gradient-to-br ${slide.tone}`}></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span
+                    class="text-dust-100/25 text-sm sm:text-base tracking-[0.2em] uppercase"
+                    data-i18n={slide.key}
+                  >
+                    {t(slide.key as any)}
+                  </span>
+                </div>
+              </div>
+            ))
+          }
         </div>
+
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dust-950/80 via-dust-950/35 to-dust-950/20"></div>
+
+        <div class="relative z-10 h-full flex flex-col justify-end pb-16 sm:pb-20 px-6 lg:px-12 xl:px-16">
+          <div class="mx-auto w-full max-w-[1400px]">
+            <div class="max-w-2xl">
+              <h1
+                class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-dust-50 mb-5 leading-[1.05]"
+                data-i18n="hero.title"
+              >
+                {t("hero.title")}
+              </h1>
+              <p
+                class="text-base sm:text-lg text-dust-100/85 mb-8 leading-relaxed max-w-xl"
+                data-i18n="hero.subtitle"
+              >
+                {t("hero.subtitle")}
+              </p>
+              <a
+                href="#follow"
+                class="btn btn-lg bg-dust-100 text-dust-950 hover:bg-dust-50 border-0 px-8 pointer-events-auto"
+                data-i18n="hero.cta"
+              >
+                {t("hero.cta")}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2" role="tablist" aria-label="Slides">
+          {
+            heroSlides.map((_, i) => (
+              <button
+                type="button"
+                class:list={["hero-dot", i === 0 && "is-active"]}
+                data-hero-dot={i}
+                aria-label={`Slide ${i + 1}`}
+              />
+            ))
+          }
+        </div>
+
+        <button type="button" id="hero-prev" class="hero-nav-btn absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20" aria-label="Previous slide">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button type="button" id="hero-next" class="hero-nav-btn absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20" aria-label="Next slide">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </button>
       </section>
 
       <section id="story" class="reveal section-block min-h-[min(100svh,52rem)] py-24 md:py-32 lg:py-40 px-6 lg:px-12 xl:px-16 flex flex-col justify-center">
@@ -354,19 +431,71 @@ const timelineSteps = [
     );
     revealEls.forEach((el) => revealObserver.observe(el));
 
-    const parallaxLayers = document.querySelectorAll(".hero-parallax");
-    window.addEventListener(
-      "scroll",
-      () => {
-        const y = window.scrollY;
-        if (y > window.innerHeight) return;
-        parallaxLayers.forEach((layer, i) => {
-          const speed = 0.15 + i * 0.08;
-          (layer as HTMLElement).style.transform = `translateY(${y * speed}px)`;
+    (() => {
+      const slides = Array.from(document.querySelectorAll("[data-hero-slide]"));
+      const dots = Array.from(document.querySelectorAll("[data-hero-dot]"));
+      if (!slides.length) return;
+
+      let index = 0;
+      let timer: number | undefined;
+
+      function show(i: number) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((slide, n) => {
+          const active = n === index;
+          slide.classList.toggle("is-active", active);
+          slide.classList.toggle("opacity-100", active);
+          slide.classList.toggle("opacity-0", !active);
+          slide.setAttribute("aria-hidden", active ? "false" : "true");
         });
-      },
-      { passive: true }
-    );
+        dots.forEach((dot, n) => {
+          dot.classList.toggle("is-active", n === index);
+        });
+      }
+
+      function next() {
+        show(index + 1);
+      }
+
+      function prev() {
+        show(index - 1);
+      }
+
+      function start() {
+        stop();
+        timer = window.setInterval(next, 5500);
+      }
+
+      function stop() {
+        if (timer !== undefined) {
+          window.clearInterval(timer);
+          timer = undefined;
+        }
+      }
+
+      document.getElementById("hero-next")?.addEventListener("click", () => {
+        next();
+        start();
+      });
+      document.getElementById("hero-prev")?.addEventListener("click", () => {
+        prev();
+        start();
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const i = parseInt(dot.getAttribute("data-hero-dot") || "0", 10);
+          show(i);
+          start();
+        });
+      });
+
+      const root = document.getElementById("hero");
+      root?.addEventListener("mouseenter", stop);
+      root?.addEventListener("mouseleave", start);
+
+      show(0);
+      start();
+    })();
 
     const drawer = document.getElementById("mobile-drawer");
     const overlay = document.getElementById("mobile-overlay");
