@@ -16,6 +16,7 @@ export const ui = {
     "nav.place": "The Place",
     "nav.stay": "Stay",
     "nav.follow": "Follow",
+    "nav.contact": "Contact",
     "nav.menu": "Menu",
     "nav.close": "Close",
 
@@ -97,6 +98,13 @@ export const ui = {
     "follow.videos": "videos",
     "follow.newVideo": "New video up today",
 
+    "contact.title": "Contact",
+    "contact.emailLabel": "Email",
+    "contact.phoneLabel": "Phone",
+    "contact.phoneValue": "Coming soon",
+    "contact.addressLabel": "Address",
+    "contact.addressValue": "Rong Kham District, Kalasin 46210, Thailand",
+
     "subscribe.title": "Get updates",
     "subscribe.desc":
       "Leave your email and we will let you know when the bungalows are ready or when something interesting happens on the build.",
@@ -118,6 +126,7 @@ export const ui = {
     "nav.place": "สถานที่",
     "nav.stay": "เข้าพัก",
     "nav.follow": "ติดตาม",
+    "nav.contact": "ติดต่อ",
     "nav.menu": "เมนู",
     "nav.close": "ปิด",
 
@@ -198,6 +207,13 @@ export const ui = {
     "follow.subscribers": "ผู้ติดตาม",
     "follow.videos": "วิดีโอ",
     "follow.newVideo": "มีวิดีโอใหม่วันนี้",
+
+    "contact.title": "ติดต่อ",
+    "contact.emailLabel": "อีเมล",
+    "contact.phoneLabel": "โทรศัพท์",
+    "contact.phoneValue": "เร็วๆ นี้",
+    "contact.addressLabel": "ที่อยู่",
+    "contact.addressValue": "อำเภอรองคำ จังหวัดกาฬสินธุ์ 46210 ประเทศไทย",
 
     "subscribe.title": "รับอัปเดต",
     "subscribe.desc": "ทิ้งอีเมลไว้ เราจะแจ้งเมื่อบังกะโลพร้อมหรือเมื่อมีการอัปเดตที่น่าสนใจ",
