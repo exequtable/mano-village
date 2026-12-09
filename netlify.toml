@@ -8,17 +8,7 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Optional: SPA-style fallback is not needed for multi-page Astro,
-# but keeps deep links safe if you add client routes later.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  conditions = {Role = ["admin"]}
-  # Note: the Role condition makes this redirect inert for normal visitors.
-  # Remove this block entirely if you do not need SPA fallback.
-
-# Headers: basic caching for static assets
+# Cache hashed assets aggressively; keep JSON (YouTube stats) fresher
 [[headers]]
   for = "/assets/*"
   [headers.values]
