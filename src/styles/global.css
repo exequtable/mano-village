@@ -145,7 +145,7 @@ body {
 
 /* Timeline steps */
 .timeline-step {
-  @apply relative pl-10 pb-10 last:pb-0;
+  @apply relative pl-10 pb-6 md:pb-10 last:pb-0;
 }
 
 .timeline-step::before {
