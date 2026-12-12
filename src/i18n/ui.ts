@@ -47,7 +47,7 @@ export const ui = {
 
     "timeline.title": "Build steps",
     "timeline.intro":
-      "Work on the first bungalow started in February 2026. It is nearly finished. Foundations for two more are already underway. Over time they plan many more, likely more than ten.",
+      "Work on the first bungalow started in February 2026. It is nearly finished. Foundations for two more are already underway. Six bungalows are planned in total.",
     "timeline.s1.title": "Foundation and base",
     "timeline.s1.desc":
       "A raised base and lower courses filled with gravel keep ground moisture out of the walls.",
@@ -162,7 +162,7 @@ export const ui = {
 
     "timeline.title": "ขั้นตอนก่อสร้าง",
     "timeline.intro":
-      "เริ่มสร้างบังกะโลหลังแรกในเดือนกุมภาพันธ์ 2026 ตอนนี้ใกล้เสร็จแล้ว ฐานของอีกสองหลังก็เริ่มแล้ว ในอนาคตมีแผนสร้างอีกหลายหลัง น่าจะมากกว่าสิบหลัง",
+      "เริ่มสร้างบังกะโลหลังแรกในเดือนกุมภาพันธ์ 2026 ตอนนี้ใกล้เสร็จแล้ว ฐานของอีกสองหลังก็เริ่มแล้ว มีแผนสร้างทั้งหมด 6 หลัง",
     "timeline.s1.title": "ฐานรากและฐาน",
     "timeline.s1.desc": "ฐานที่ยกสูงและชั้นล่างที่ใส่กรวดช่วยกันความชื้นจากพื้นดินไม่ให้เข้าผนัง",
     "timeline.s2.title": "ใส่ดินลงถุง",
@@ -175,7 +175,7 @@ export const ui = {
     "timeline.s5.desc": "ปูนฉาบปกคลุมถุงและป้องกันแดดฝน รายละเอียดสำคัญในสภาพอากาศชื้น",
     "timeline.s6.title": "หลังคาและชายคา",
     "timeline.s6.desc":
-      "หลังคายื่นกว้างกันฝนไม่ให้โดนผนัง การระบายน้ำรอบอาคารทำให้เสร็จสมบูรณ์",
+      "หลังคายื่นกว้างกันฝนไม่ให้ดอนผนัง การระบายน้ำรอบอาคารทำให้เสร็จสมบูรณ์",
 
     "gallery.title": "จากผืนดิน",
     "gallery.hint": "แตะรูปเพื่อดูขนาดใหญ่",
